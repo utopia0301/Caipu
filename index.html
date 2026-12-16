@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>日常食味 · 家常菜教程</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,11 +44,32 @@
   </script>
 
   <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
     body {
       background-color: #FAF7F2;
       color: #1F1C18;
       font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    /* 彻底防止 iOS Safari 与移动端浏览器聚焦输入框时自动放大页面 */
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+      line-height: 1.4;
+      touch-action: manipulation;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -147,6 +168,13 @@
                 </svg>
                 导出 JSON 备份
               </button>
+              <label class="w-full px-4 py-2.5 text-left text-sm text-ink hover:bg-paper flex items-center gap-2.5 transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-amberwarm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>导入 JSON 备份</span>
+                <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+              </label>
               <button id="restoreDefaultBtn" class="w-full px-4 py-2.5 text-left text-sm text-terracotta hover:bg-terracotta-soft/60 flex items-center gap-2.5 transition-colors">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
@@ -1730,6 +1758,29 @@
       document.addEventListener('click', () => menuDrop.classList.add('hidden'));
 
       document.getElementById('exportJsonBtn').addEventListener('click', exportRecipesJson);
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+              showToast('备份文件格式无效');
+              return;
+            }
+            state.recipes = parsed;
+            if (saveRecipes()) {
+              renderRecipeGrid();
+              showToast(`已成功导入 ${parsed.length} 道菜谱`);
+            }
+          } catch (err) {
+            showToast('JSON 解析失败，请检查文件');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
       document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
         showConfirm('恢复默认示例', '这将重置所有菜谱为初始的 6 道家常菜，自定义菜谱与上传的图片将被清除。确定继续吗？', () => {
           state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
