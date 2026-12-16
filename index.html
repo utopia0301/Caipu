@@ -9,34 +9,34 @@
   <!-- Google Fonts: Noto Serif SC & Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: '#FAF8F5',
-            surface: '#FFFFFF',
-            terracotta: '#D95D39',
-            'terracotta-dark': '#BF4B2A',
-            'terracotta-soft': '#FDF1ED',
-            ink: '#2D2A26',
-            muted: '#6E675F',
-            'border-warm': '#EAE4DC',
-            sage: '#4F775A',
-            'sage-soft': '#EFF5F0',
-            amberwarm: '#D48C2E',
-            'amberwarm-soft': '#FDF6EA'
+            paper: '#FAF7F2',
+            card: '#FFFFFF',
+            ink: '#1F1C18',
+            muted: '#6E665E',
+            terracotta: '#D45D3B',
+            'terracotta-dark': '#B84A2B',
+            'terracotta-soft': '#FCEFE9',
+            sage: '#557A5F',
+            'sage-soft': '#EEF4F0',
+            amberwarm: '#C98428',
+            'amberwarm-soft': '#FCF4E6',
+            'border-warm': '#EAE3D9'
           },
           fontFamily: {
-            sans: ['"Noto Sans SC"', 'Inter', 'system-ui', 'sans-serif'],
-            serif: ['"Noto Serif SC"', 'Georgia', 'serif']
+            sans: ['"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'Georgia', 'Songti SC', 'serif']
           },
           boxShadow: {
-            card: '0 4px 20px -2px rgba(45, 42, 38, 0.05)',
-            'card-hover': '0 12px 28px -4px rgba(45, 42, 38, 0.10)',
-            float: '0 10px 30px -5px rgba(45, 42, 38, 0.18)'
+            editorial: '0 8px 30px -6px rgba(31, 28, 24, 0.06)',
+            'editorial-hover': '0 18px 40px -10px rgba(31, 28, 24, 0.12)',
+            float: '0 16px 40px -8px rgba(31, 28, 24, 0.22)'
           }
         }
       }
@@ -45,100 +45,115 @@
 
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #2D2A26;
-      font-family: "Noto Sans SC", Inter, system-ui, sans-serif;
+      background-color: #FAF7F2;
+      color: #1F1C18;
+      font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 隐藏横向滚动条但保留滚动功能 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 平滑淡入动画 */
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up {
-      animation: fadeUp 0.35s ease-out forwards;
+    .animate-fade-up { animation: fadeUp 0.3s ease-out forwards; }
+
+    /* 自定义细腻滚动条（用于模态框内部） */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #DDD4C7; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #C8BCB0; }
+
+    /* 拖拽上传高亮态 */
+    .drop-active {
+      border-color: #D45D3B !important;
+      background-color: #FCEFE9 !important;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-terracotta">
 
-  <!-- ==================== 顶部导航栏 ==================== -->
-  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-border-warm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- 品牌标题 & 移动端视图切换 -->
-        <div class="flex items-center justify-between">
-          <button id="brandBtn" class="flex items-center gap-2.5 text-left group focus:outline-none">
-            <span class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <!-- 锅具/餐具小图标 -->
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 11h16a1 1 0 0 1 1 1v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-2a1 1 0 0 1 1-1Z"/>
-                <path d="M8 7c0-1.5 1-2 1-3"/>
-                <path d="M12 7c0-1.5 1-2 1-3"/>
-                <path d="M16 7c0-1.5 1-2 1-3"/>
-              </svg>
-            </span>
-            <div>
-              <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-tight">
-                日常食味 <span class="text-terracotta font-normal mx-0.5">·</span> 家常菜教程
-              </h1>
-              <p class="text-[11px] text-muted hidden sm:block">好好吃饭，把寻常日子过出烟火气</p>
-            </div>
-          </button>
-
-          <!-- 移动端收藏切换 -->
-          <div class="flex md:hidden items-center bg-white border border-border-warm rounded-full p-0.5 text-xs font-medium">
-            <button data-nav-mode="all" class="nav-mode-btn px-3 py-1.5 rounded-full transition-colors">全部</button>
-            <button data-nav-mode="favorites" class="nav-mode-btn px-3 py-1.5 rounded-full transition-colors flex items-center gap-1">
-              <span>收藏</span>
-              <span class="fav-count-badge text-[10px] bg-terracotta-soft text-terracotta px-1.5 py-0.2 rounded-full">0</span>
-            </button>
+  <!-- ==================== 顶部毛玻璃吸顶导航栏 ==================== -->
+  <header class="sticky top-0 z-30 bg-paper/85 backdrop-blur-lg border-b border-border-warm/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 左侧：品牌 Logo 与副标题 -->
+        <button id="brandBtn" class="flex items-center gap-3 text-left group focus:outline-none">
+          <span class="w-10 h-10 rounded-2xl bg-terracotta text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11h16a1 1 0 0 1 1 1v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-2a1 1 0 0 1 1-1Z"/>
+              <path d="M8 7c0-1.5 1-2 1-3"/>
+              <path d="M12 7c0-1.5 1-2 1-3"/>
+              <path d="M16 7c0-1.5 1-2 1-3"/>
+            </svg>
+          </span>
+          <div>
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-tight">
+              日常食味 <span class="text-terracotta font-normal mx-0.5">·</span> 家常菜教程
+            </h1>
+            <p class="text-[11px] text-muted hidden sm:block">私房食谱志 · 记录每一餐的烟火与温度</p>
           </div>
+        </button>
+
+        <!-- 中间：圆角胶囊搜索框 -->
+        <div class="order-3 md:order-2 w-full md:w-80 lg:w-96 relative">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜索菜名、食材或风味标签..."
+            class="w-full bg-white/95 border border-border-warm rounded-full pl-10 pr-9 py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition-all"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink p-0.5" aria-label="清空搜索">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
 
-        <!-- 搜索框与桌面端导航切换 -->
-        <div class="flex items-center gap-3 w-full md:w-auto">
-          <div class="relative flex-1 md:w-72">
-            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
+        <!-- 右侧：新建菜谱、收藏切换、数据管理 -->
+        <div class="order-2 md:order-3 flex items-center gap-2">
+          <!-- 快捷收藏切换 -->
+          <button id="headerFavToggle" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-border-warm text-xs sm:text-sm font-medium text-ink hover:border-terracotta/50 transition-colors" title="只看我的收藏">
+            <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
             </svg>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="搜菜名或食材，如：鸡翅、番茄、蒜..."
-              class="w-full bg-white border border-border-warm rounded-full pl-10 pr-9 py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition-all"
-            />
-            <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink p-0.5" aria-label="清空搜索">
+            <span class="hidden sm:inline">收藏</span>
+            <span id="headerFavCount" class="text-[11px] bg-terracotta-soft text-terracotta px-1.5 py-0.2 rounded-full font-semibold">0</span>
+          </button>
+
+          <!-- 新建菜谱按钮 -->
+          <button id="createRecipeBtn" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>新建菜谱</span>
+          </button>
+
+          <!-- 数据管理轻量下拉菜单 -->
+          <div class="relative">
+            <button id="dataMenuBtn" class="w-9 h-9 rounded-full bg-white border border-border-warm flex items-center justify-center text-muted hover:text-ink hover:border-terracotta/50 transition-colors" aria-label="数据管理" title="数据管理">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 6 6 18M6 6l12 12"/>
+                <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
               </svg>
             </button>
-          </div>
-
-          <!-- 桌面端 全部菜谱 / 我的收藏 切换 -->
-          <div class="hidden md:flex items-center bg-white border border-border-warm rounded-full p-1 text-sm font-medium shrink-0">
-            <button data-nav-mode="all" class="nav-mode-btn px-4 py-1.5 rounded-full transition-colors">全部菜谱</button>
-            <button data-nav-mode="favorites" class="nav-mode-btn px-4 py-1.5 rounded-full transition-colors flex items-center gap-1.5">
-              <span>我的收藏</span>
-              <span class="fav-count-badge text-xs bg-terracotta-soft text-terracotta px-1.5 py-0.5 rounded-full leading-none">0</span>
-            </button>
+            <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-2xl border border-border-warm shadow-float py-1.5 z-40">
+              <button id="exportJsonBtn" class="w-full px-4 py-2.5 text-left text-sm text-ink hover:bg-paper flex items-center gap-2.5 transition-colors">
+                <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                导出 JSON 备份
+              </button>
+              <button id="restoreDefaultBtn" class="w-full px-4 py-2.5 text-left text-sm text-terracotta hover:bg-terracotta-soft/60 flex items-center gap-2.5 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+                恢复默认示例
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -148,119 +163,371 @@
   <!-- ==================== 主内容区 ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- 视图 1：菜谱列表页 -->
-    <section id="listView" class="animate-fade-up">
-      <!-- 分类筛选栏 -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-        <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <!-- 由 JS 渲染分类标签 -->
+    <!-- 紧凑精致的杂志风 Hero 概览区 -->
+    <section class="bg-white rounded-3xl border border-border-warm p-5 sm:p-7 mb-7 shadow-editorial relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-terracotta-soft/70 pointer-events-none"></div>
+      <div class="absolute right-24 -bottom-16 w-36 h-36 rounded-full bg-sage-soft/80 pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-border-warm text-[11px] font-medium text-terracotta mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            <span>今日厨房灵感</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-1.5">
+            把寻常食材，做成治愈人心的家常味
+          </h2>
+          <p class="text-sm text-muted leading-relaxed">
+            支持自由编辑与记录你的私房菜谱，上传实拍封面与步骤图，所有更改自动保存在本地浏览器中。
+          </p>
         </div>
-        <div id="resultSummary" class="text-xs text-muted shrink-0">
-          共 6 道精选家常菜
+
+        <!-- 统计概览卡片 -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-paper border border-border-warm rounded-2xl px-4 py-3 min-w-[96px] text-center">
+            <p class="text-[11px] text-muted mb-0.5">私房菜谱</p>
+            <p id="statTotal" class="font-serif text-2xl font-bold text-ink">6</p>
+          </div>
+          <div class="bg-paper border border-border-warm rounded-2xl px-4 py-3 min-w-[96px] text-center">
+            <p class="text-[11px] text-muted mb-0.5">已收藏</p>
+            <p id="statFav" class="font-serif text-2xl font-bold text-terracotta">0</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- 菜谱卡片网格 -->
-      <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- 由 JS 渲染卡片 -->
+    <!-- 分类筛选胶囊 & 排序栏 -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- 动态渲染 -->
       </div>
 
-      <!-- 空状态提示 -->
-      <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-border-warm">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-cream flex items-center justify-center text-muted">
-          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
-            <path d="M9 10h.01M15 10h.01M9.5 15.5c1.5-1 3.5-1 5 0"/>
+      <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+        <span id="resultSummary" class="text-xs text-muted">共 6 道菜谱</span>
+        <div class="relative">
+          <select id="sortSelect" class="appearance-none bg-white border border-border-warm rounded-full pl-3.5 pr-8 py-1.5 text-xs font-medium text-ink focus:outline-none focus:border-terracotta cursor-pointer">
+            <option value="default">默认排序</option>
+            <option value="time">耗时最短</option>
+            <option value="difficulty">难度最低</option>
+          </select>
+          <svg class="w-3.5 h-3.5 text-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
           </svg>
         </div>
-        <h3 id="emptyTitle" class="font-serif text-lg font-semibold text-ink mb-1">没有找到相关菜谱</h3>
-        <p id="emptyDesc" class="text-sm text-muted mb-5">试试更换关键词，或者查看全部家常菜谱吧</p>
-        <button id="resetFilterBtn" class="px-5 py-2 rounded-full bg-terracotta text-white text-sm font-medium hover:bg-terracotta-dark transition-colors">
+      </div>
+    </section>
+
+    <!-- 菜谱卡片网格 -->
+    <section id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-up">
+      <!-- 动态渲染 -->
+    </section>
+
+    <!-- 空状态提示 -->
+    <section id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-border-warm shadow-editorial">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-paper flex items-center justify-center text-muted">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+          <path d="M9 10h.01M15 10h.01M9.5 15.5c1.5-1 3.5-1 5 0"/>
+        </svg>
+      </div>
+      <h3 id="emptyTitle" class="font-serif text-lg font-bold text-ink mb-1">没有找到相关菜谱</h3>
+      <p id="emptyDesc" class="text-sm text-muted mb-5">试试更换搜索词、切换分类，或亲手新建一道私房菜吧</p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="resetFilterBtn" class="px-5 py-2 rounded-full bg-paper border border-border-warm text-ink text-sm font-medium hover:border-terracotta transition-colors">
           查看全部菜谱
         </button>
-      </div>
-    </section>
-
-    <!-- 视图 2：菜谱详情教程页 -->
-    <section id="detailView" class="hidden animate-fade-up">
-      <!-- 顶部返回与收藏操作栏 -->
-      <div class="flex items-center justify-between mb-6">
-        <button id="backToListBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border-warm text-sm font-medium text-ink hover:border-terracotta hover:text-terracotta transition-colors shadow-sm">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m15 18-6-6 6-6"/>
-          </svg>
-          <span>返回菜谱列表</span>
-        </button>
-
-        <button id="detailFavBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border-warm text-sm font-medium transition-colors shadow-sm">
-          <!-- 动态填充心形图标与文字 -->
+        <button id="emptyCreateBtn" class="px-5 py-2 rounded-full bg-terracotta text-white text-sm font-medium hover:bg-terracotta-dark transition-colors">
+          + 新建菜谱
         </button>
       </div>
-
-      <!-- 详情主卡片 -->
-      <article id="detailContent" class="space-y-6">
-        <!-- 由 JS 动态渲染 -->
-      </article>
     </section>
-
   </main>
 
   <!-- ==================== 页脚 ==================== -->
   <footer class="border-t border-border-warm bg-white/60 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
-      <p class="font-serif text-ink">日常食味 · 家常菜教程</p>
-      <p>用心做一顿饭，治愈每一个平凡的日子</p>
+      <p class="font-serif text-ink font-semibold">日常食味 · 家常菜教程</p>
+      <p>本地持久化存储 · 用心做一顿饭，治愈每一个平凡的日子</p>
     </div>
   </footer>
 
-  <!-- ==================== 悬浮烹饪倒计时器 ==================== -->
-  <div id="timerWidget" class="hidden fixed bottom-5 right-5 z-40 w-72 bg-ink text-white rounded-2xl shadow-float border border-white/10 p-4 transition-all">
-    <div class="flex items-start justify-between gap-2 mb-2">
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5 text-[11px] text-terracotta font-medium uppercase tracking-wider">
-          <span id="timerPulseDot" class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
-          <span id="timerStatusText">烹饪计时中</span>
-        </div>
-        <p id="timerLabel" class="text-xs text-white/80 truncate mt-0.5">可乐鸡翅 · 焖煮收汁</p>
+  <!-- ==================== 菜谱详情模态阅读抽屉 ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-ink/50 backdrop-blur-sm p-0 sm:p-4 md:p-6">
+    <div id="detailModalPanel" class="relative w-full h-full sm:h-auto sm:max-h-[92vh] max-w-5xl bg-paper sm:rounded-3xl shadow-float overflow-hidden flex flex-col animate-fade-up">
+      <!-- 详情内容容器（可滚动） -->
+      <div id="detailScrollBody" class="flex-1 overflow-y-auto custom-scroll">
+        <!-- 动态渲染 -->
       </div>
-      <button id="timerCloseBtn" class="text-white/50 hover:text-white p-1 -mr-1 -mt-1" aria-label="关闭计时器">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6 6 18M6 6l12 12"/>
-        </svg>
-      </button>
-    </div>
-
-    <div id="timerDisplay" class="font-mono text-3xl font-bold tracking-wider text-center py-2 text-white">
-      15:00
-    </div>
-
-    <!-- 进度条 -->
-    <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mb-3">
-      <div id="timerProgress" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 100%"></div>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <button id="timerToggleBtn" class="flex-1 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs font-medium transition-colors">
-        暂停
-      </button>
-      <button id="timerResetBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors">
-        重置
-      </button>
     </div>
   </div>
 
-  <!-- ==================== 轻量级消息提示 Toast ==================== -->
-  <div id="toast" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 translate-y-2">
-    <div id="toastInner" class="px-4 py-2.5 rounded-full bg-ink text-white text-sm font-medium shadow-float flex items-center gap-2">
+  <!-- ==================== 菜谱新建 / 编辑模态框 ==================== -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/55 backdrop-blur-sm p-0 sm:p-4">
+    <div class="relative w-full h-full sm:h-auto sm:max-h-[92vh] max-w-3xl bg-white sm:rounded-3xl shadow-float flex flex-col overflow-hidden animate-fade-up">
+      <!-- 编辑器头部 -->
+      <div class="px-6 py-4 border-b border-border-warm flex items-center justify-between bg-paper/70 shrink-0">
+        <div>
+          <h2 id="editorModalTitle" class="font-serif text-lg sm:text-xl font-bold text-ink">新建菜谱</h2>
+          <p class="text-xs text-muted mt-0.5">填写食材与步骤，支持上传本地实拍图</p>
+        </div>
+        <button id="closeEditorBtn" class="w-9 h-9 rounded-full bg-white border border-border-warm flex items-center justify-center text-muted hover:text-ink transition-colors" aria-label="关闭编辑器">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 编辑器表单主体（可滚动） -->
+      <form id="recipeForm" class="flex-1 overflow-y-auto custom-scroll p-6 space-y-7">
+        <!-- 1. 基本信息 -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-terracotta-soft flex items-center justify-center text-[11px]">1</span>
+            基本信息
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-ink mb-1.5">菜谱名称 <span class="text-terracotta">*</span></label>
+              <input id="fName" type="text" required placeholder="例如：外婆红烧肉、蒜香黄油虾" class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5">分类</label>
+              <select id="fCategory" class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta">
+                <option value="快手小炒">快手小炒</option>
+                <option value="硬菜下饭">硬菜下饭</option>
+                <option value="素食清口">素食清口</option>
+                <option value="汤羹甜品">汤羹甜品</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5">制作难度</label>
+              <select id="fDifficulty" class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta">
+                <option value="新手友好">新手友好</option>
+                <option value="家常进阶">家常进阶</option>
+                <option value="功夫硬菜">功夫硬菜</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5">预计耗时（分钟）</label>
+              <input id="fTime" type="number" min="1" max="600" value="15" class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-1.5">基础份量（人份）</label>
+              <input id="fServings" type="number" min="1" max="12" value="2" class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-ink mb-1.5">简短风味描述</label>
+              <textarea id="fSummary" rows="2" placeholder="一句话形容这道菜的口感与特色..." class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta resize-none"></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-ink mb-1.5">风味标签（用逗号或空格分隔）</label>
+              <input id="fTags" type="text" placeholder="例如：下饭, 酸甜, 零失败" class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 封面图片上传区 -->
+        <div class="space-y-3 pt-4 border-t border-border-warm">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-terracotta-soft flex items-center justify-center text-[11px]">2</span>
+            封面图片（支持拖拽上传与自动压缩）
+          </h3>
+
+          <div id="coverDropZone" class="rounded-2xl border-2 border-dashed border-border-warm bg-paper/50 p-4 transition-colors">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <!-- 封面预览 -->
+              <div id="coverPreviewBox" class="w-full sm:w-44 aspect-[5/3] rounded-xl overflow-hidden bg-white border border-border-warm shrink-0 flex items-center justify-center">
+                <!-- 动态渲染 -->
+              </div>
+
+              <!-- 操作按钮与链接输入 -->
+              <div class="flex-1 w-full space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta text-white text-xs font-medium hover:bg-terracotta-dark cursor-pointer transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>上传本地图片</span>
+                    <input id="coverFileInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+
+                  <button type="button" id="removeCoverBtn" class="px-3 py-2 rounded-xl bg-white border border-border-warm text-xs font-medium text-muted hover:text-terracotta hover:border-terracotta/40 transition-colors">
+                    恢复默认插画
+                  </button>
+                </div>
+
+                <p class="text-[11px] text-muted">可将图片直接拖拽至此区域，自动压缩至适合本地存储的大小。</p>
+
+                <div class="flex items-center gap-2">
+                  <input id="coverUrlInput" type="url" placeholder="或粘贴网络图片链接 (https://...)" class="flex-1 rounded-xl border border-border-warm bg-white px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-terracotta" />
+                  <button type="button" id="applyCoverUrlBtn" class="px-3 py-1.5 rounded-xl bg-paper border border-border-warm text-xs font-medium text-ink hover:border-terracotta transition-colors shrink-0">
+                    应用
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 食材动态列表 -->
+        <div class="space-y-3 pt-4 border-t border-border-warm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-terracotta-soft flex items-center justify-center text-[11px]">3</span>
+              食材清单
+            </h3>
+            <button type="button" id="addIngredientRowBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-soft text-sage text-xs font-semibold hover:bg-sage hover:text-white transition-colors">
+              + 添加食材
+            </button>
+          </div>
+          <p class="text-[11px] text-muted">填写数字用量后，在详情页切换份量时将自动按比例换算；如填「适量」可留空数字。</p>
+          <div id="ingredientRows" class="space-y-2">
+            <!-- 动态渲染 -->
+          </div>
+        </div>
+
+        <!-- 4. 烹饪步骤动态列表 -->
+        <div class="space-y-3 pt-4 border-t border-border-warm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-terracotta-soft flex items-center justify-center text-[11px]">4</span>
+              烹饪步骤（支持每步上传配图与计时）
+            </h3>
+            <button type="button" id="addStepRowBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-soft text-sage text-xs font-semibold hover:bg-sage hover:text-white transition-colors">
+              + 添加步骤
+            </button>
+          </div>
+          <div id="stepRows" class="space-y-3">
+            <!-- 动态渲染 -->
+          </div>
+        </div>
+
+        <!-- 5. 大厨小贴士 -->
+        <div class="space-y-2 pt-4 border-t border-border-warm">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-terracotta-soft flex items-center justify-center text-[11px]">5</span>
+            大厨小贴士
+          </h3>
+          <textarea id="fTips" rows="3" placeholder="记录火候秘诀、替代食材或避坑指南..." class="w-full rounded-xl border border-border-warm bg-paper/40 px-3.5 py-2.5 text-sm text-ink focus:bg-white focus:outline-none focus:border-terracotta"></textarea>
+        </div>
+      </form>
+
+      <!-- 编辑器底部固定操作栏 -->
+      <div class="px-6 py-4 border-t border-border-warm bg-paper/80 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <button type="button" id="deleteRecipeBtn" class="hidden px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 transition-colors">
+            删除菜谱
+          </button>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cancelEditorBtn" class="px-5 py-2 rounded-full bg-white border border-border-warm text-sm font-medium text-ink hover:border-muted transition-colors">
+            取消
+          </button>
+          <button type="submit" form="recipeForm" class="px-6 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium shadow-sm transition-colors">
+            保存菜谱
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自定义二次确认弹窗 ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-ink/55 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-border-warm shadow-float p-6 animate-fade-up">
+      <h3 id="confirmTitle" class="font-serif text-lg font-bold text-ink mb-2">确认操作</h3>
+      <p id="confirmMessage" class="text-sm text-muted leading-relaxed mb-6">确定要执行此操作吗？</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirmCancelBtn" class="px-4 py-2 rounded-full bg-paper border border-border-warm text-sm font-medium text-ink hover:border-muted transition-colors">
+          取消
+        </button>
+        <button id="confirmOkBtn" class="px-5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium transition-colors">
+          确定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 步骤图灯箱预览 ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-ink/85 backdrop-blur-sm p-4 cursor-zoom-out">
+    <button id="closeLightboxBtn" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="关闭预览">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="步骤大图预览" class="max-w-full max-h-[88vh] rounded-2xl shadow-float object-contain" />
+  </div>
+
+  <!-- ==================== 可折叠悬浮厨房计时器 ==================== -->
+  <div id="timerContainer" class="fixed bottom-5 right-5 z-40">
+    <!-- 折叠态迷你按钮 -->
+    <button id="timerCollapsedBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-white shadow-float hover:bg-ink/90 transition-all border border-white/10">
+      <span id="timerMiniDot" class="w-2 h-2 rounded-full bg-terracotta hidden animate-pulse"></span>
+      <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+      </svg>
+      <span id="timerMiniText" class="text-xs font-semibold font-mono">计时器</span>
+    </button>
+
+    <!-- 展开态面板 -->
+    <div id="timerExpandedPanel" class="hidden w-72 bg-ink text-white rounded-3xl shadow-float border border-white/10 p-4 animate-fade-up">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 text-[11px] text-terracotta font-semibold">
+            <span id="timerPulseDot" class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span id="timerStatusText">厨房计时器</span>
+          </div>
+          <p id="timerLabel" class="text-xs text-white/75 truncate mt-0.5">自定义或从步骤一键开启</p>
+        </div>
+        <button id="timerCollapseBtn" class="text-white/50 hover:text-white p-1 -mr-1 -mt-1" title="收起计时器">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div id="timerDisplay" class="font-mono text-3xl font-bold tracking-wider text-center py-2">
+        05:00
+      </div>
+
+      <!-- 进度条 -->
+      <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mb-3">
+        <div id="timerProgress" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 100%"></div>
+      </div>
+
+      <!-- 自定义分/秒输入 -->
+      <div class="flex items-center gap-1.5 mb-3">
+        <input id="timerCustomMin" type="number" min="0" max="180" value="5" class="w-16 bg-white/10 border border-white/15 rounded-xl px-2 py-1 text-center text-xs text-white focus:outline-none focus:border-terracotta" />
+        <span class="text-xs text-white/60">分</span>
+        <input id="timerCustomSec" type="number" min="0" max="59" value="0" class="w-16 bg-white/10 border border-white/15 rounded-xl px-2 py-1 text-center text-xs text-white focus:outline-none focus:border-terracotta" />
+        <span class="text-xs text-white/60">秒</span>
+        <button id="timerApplyCustomBtn" class="ml-auto px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-medium transition-colors">
+          设定
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="timerToggleBtn" class="flex-1 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs font-semibold transition-colors">
+          开始
+        </button>
+        <button id="timerResetBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors">
+          重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Toast 提示条 ==================== -->
+  <div id="toast" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-[80] opacity-0 transition-all duration-300 translate-y-2">
+    <div class="px-4 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-float flex items-center gap-2">
       <span id="toastText">提示内容</span>
     </div>
   </div>
 
-  <!-- ==================== 应用脚本 ==================== -->
+  <!-- ==================== 核心脚本 ==================== -->
   <script>
     /**
-     * 1. 自定义精致 SVG 美食插画生成器
-     * 不依赖任何外部图片链接，使用杂志风暖色调矢量插画
+     * 1. 内置 SVG 美食矢量插画（默认封面，支持无图新建菜谱的通用美食插画）
      */
     function getDishIllustration(id) {
       const svgs = {
@@ -268,58 +535,38 @@
           <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg-tomato" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FCECE6"/>
-                <stop offset="100%" stop-color="#F7D9C4"/>
+                <stop offset="0%" stop-color="#FCECE6"/><stop offset="100%" stop-color="#F7D9C4"/>
               </linearGradient>
-              <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#8C4A32" flood-opacity="0.14"/>
-              </filter>
             </defs>
             <rect width="400" height="240" fill="url(#bg-tomato)"/>
-            <!-- 装饰圆点 -->
             <circle cx="52" cy="48" r="22" fill="#FFFFFF" opacity="0.45"/>
             <circle cx="352" cy="195" r="34" fill="#FFFFFF" opacity="0.35"/>
-            <!-- 白色陶瓷盘 -->
-            <ellipse cx="200" cy="126" rx="108" ry="86" fill="#FFFFFF" filter="url(#soft-shadow)"/>
+            <ellipse cx="200" cy="126" rx="108" ry="86" fill="#FFFFFF"/>
             <ellipse cx="200" cy="126" rx="86" ry="67" fill="#FAF6F0" stroke="#EFE7DC" stroke-width="2"/>
-            <!-- 浓稠番茄汤汁底 -->
             <ellipse cx="200" cy="126" rx="72" ry="54" fill="#E86A42" opacity="0.22"/>
-            <!-- 嫩滑鸡蛋块 -->
             <path d="M148 118 C138 98, 168 84, 186 96 C204 108, 192 134, 170 132 C156 131, 152 126, 148 118 Z" fill="#F6C851"/>
             <path d="M210 104 C224 88, 256 96, 254 118 C252 136, 224 142, 210 128 C202 120, 204 111, 210 104 Z" fill="#FAD46B"/>
             <path d="M168 144 C178 130, 216 130, 224 148 C230 162, 198 172, 178 164 C166 159, 162 152, 168 144 Z" fill="#F3BE3F"/>
-            <!-- 番茄块 -->
             <path d="M180 96 C192 84, 214 86, 218 102 C221 114, 200 124, 186 116 C176 110, 174 102, 180 96 Z" fill="#D94A38"/>
             <path d="M138 134 C144 120, 166 122, 172 138 C176 150, 156 160, 142 150 C136 146, 135 140, 138 134 Z" fill="#E0553F"/>
             <path d="M224 128 C238 118, 260 126, 256 144 C252 158, 228 160, 220 146 C216 139, 218 132, 224 128 Z" fill="#D94A38"/>
-            <!-- 葱花点缀 -->
-            <circle cx="196" cy="122" r="4" fill="#4F8A5B"/>
-            <circle cx="212" cy="136" r="3.5" fill="#5CA16A"/>
-            <circle cx="176" cy="138" r="3.5" fill="#4F8A5B"/>
-            <circle cx="228" cy="112" r="3" fill="#5CA16A"/>
-            <circle cx="164" cy="108" r="3" fill="#4F8A5B"/>
+            <circle cx="196" cy="122" r="4" fill="#4F8A5B"/><circle cx="212" cy="136" r="3.5" fill="#5CA16A"/>
+            <circle cx="176" cy="138" r="3.5" fill="#4F8A5B"/><circle cx="228" cy="112" r="3" fill="#5CA16A"/>
           </svg>
         `,
         'braised-pork': `
           <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg-pork" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#F5E8DD"/>
-                <stop offset="100%" stop-color="#E7CEB9"/>
+                <stop offset="0%" stop-color="#F5E8DD"/><stop offset="100%" stop-color="#E7CEB9"/>
               </linearGradient>
-              <filter id="shadow-pork" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#592E1B" flood-opacity="0.18"/>
-              </filter>
             </defs>
             <rect width="400" height="240" fill="url(#bg-pork)"/>
             <circle cx="66" cy="190" r="36" fill="#FFFFFF" opacity="0.3"/>
             <circle cx="340" cy="48" r="24" fill="#FFFFFF" opacity="0.35"/>
-            <!-- 复古深色砂锅/陶碗 -->
-            <ellipse cx="200" cy="128" rx="104" ry="82" fill="#3D312A" filter="url(#shadow-pork)"/>
+            <ellipse cx="200" cy="128" rx="104" ry="82" fill="#3D312A"/>
             <ellipse cx="200" cy="126" rx="88" ry="68" fill="#54382A"/>
-            <!-- 浓郁酱汁 -->
             <ellipse cx="200" cy="126" rx="76" ry="56" fill="#7D3219"/>
-            <!-- 红烧肉方块（肥瘦相间光泽感） -->
             <g transform="translate(145, 92) rotate(-8)">
               <rect width="44" height="36" rx="9" fill="#9E3B1C"/>
               <rect x="4" y="6" width="36" height="10" rx="4" fill="#C9643B" opacity="0.65"/>
@@ -335,72 +582,41 @@
               <rect x="5" y="6" width="38" height="11" rx="4" fill="#D46F44" opacity="0.65"/>
               <ellipse cx="20" cy="11" rx="10" ry="3.5" fill="#FFFFFF" opacity="0.4"/>
             </g>
-            <g transform="translate(226, 124) rotate(-12)">
-              <rect width="40" height="34" rx="8" fill="#822A11"/>
-              <ellipse cx="16" cy="10" rx="7" ry="2.5" fill="#FFFFFF" opacity="0.3"/>
-            </g>
-            <!-- 八角与葱丝 -->
-            <circle cx="152" cy="144" r="5" fill="#5C200E"/>
             <path d="M188 120 Q204 110 218 118" stroke="#64A36F" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M196 126 Q210 118 224 125" stroke="#7CC087" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </svg>
         `,
         'kungpao-chicken': `
           <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg-kp" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FDEEE4"/>
-                <stop offset="100%" stop-color="#F4D3BE"/>
+                <stop offset="0%" stop-color="#FDEEE4"/><stop offset="100%" stop-color="#F4D3BE"/>
               </linearGradient>
-              <filter id="shadow-kp" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#7A361C" flood-opacity="0.15"/>
-              </filter>
             </defs>
             <rect width="400" height="240" fill="url(#bg-kp)"/>
-            <circle cx="58" cy="54" r="24" fill="#FFFFFF" opacity="0.4"/>
-            <circle cx="348" cy="188" r="30" fill="#FFFFFF" opacity="0.35"/>
-            <!-- 浅米白椭圆盘 -->
-            <ellipse cx="200" cy="126" rx="110" ry="84" fill="#FFFFFF" filter="url(#shadow-kp)"/>
+            <ellipse cx="200" cy="126" rx="110" ry="84" fill="#FFFFFF"/>
             <ellipse cx="200" cy="126" rx="88" ry="64" fill="#FBF5EE" stroke="#EFE4D8" stroke-width="2"/>
-            <!-- 宫保红亮油汁 -->
             <ellipse cx="200" cy="126" rx="70" ry="50" fill="#D95D39" opacity="0.18"/>
-            <!-- 鸡丁 -->
             <rect x="148" y="98" width="26" height="22" rx="7" fill="#C96A3B" transform="rotate(-10 161 109)"/>
             <rect x="184" y="88" width="28" height="22" rx="7" fill="#B8562A" transform="rotate(8 198 99)"/>
             <rect x="220" y="98" width="26" height="22" rx="7" fill="#CE7040" transform="rotate(-6 233 109)"/>
             <rect x="164" y="132" width="28" height="24" rx="7" fill="#C25E30" transform="rotate(12 178 144)"/>
             <rect x="206" y="130" width="26" height="24" rx="7" fill="#B8562A" transform="rotate(-14 219 142)"/>
-            <!-- 酥脆花生米 -->
             <ellipse cx="146" cy="134" rx="10" ry="7" fill="#E6B36A" transform="rotate(25 146 134)"/>
             <ellipse cx="246" cy="132" rx="10" ry="7" fill="#DFAA5E" transform="rotate(-20 246 132)"/>
-            <ellipse cx="196" cy="120" rx="9" ry="6.5" fill="#E6B36A" transform="rotate(10 196 120)"/>
-            <ellipse cx="204" cy="156" rx="9" ry="6.5" fill="#DFAA5E" transform="rotate(-15 204 156)"/>
-            <!-- 干辣椒段 -->
             <path d="M168 118 Q182 110 192 118" stroke="#B8291E" stroke-width="6" stroke-linecap="round" fill="none"/>
             <path d="M222 122 Q234 114 244 122" stroke="#C73124" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <!-- 葱段 -->
-            <rect x="176" y="122" width="12" height="7" rx="3" fill="#5A9A65" transform="rotate(20 182 125)"/>
-            <rect x="214" y="110" width="12" height="7" rx="3" fill="#4E8A58" transform="rotate(-25 220 113)"/>
           </svg>
         `,
         'cola-wings': `
           <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg-cola" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#F7EAE2"/>
-                <stop offset="100%" stop-color="#EBD3C1"/>
+                <stop offset="0%" stop-color="#F7EAE2"/><stop offset="100%" stop-color="#EBD3C1"/>
               </linearGradient>
-              <filter id="shadow-cola" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5E2D18" flood-opacity="0.16"/>
-              </filter>
             </defs>
             <rect width="400" height="240" fill="url(#bg-cola)"/>
-            <circle cx="344" cy="54" r="28" fill="#FFFFFF" opacity="0.35"/>
-            <circle cx="56" cy="186" r="24" fill="#FFFFFF" opacity="0.35"/>
-            <!-- 陶瓷盘 -->
-            <ellipse cx="200" cy="126" rx="110" ry="84" fill="#FFFFFF" filter="url(#shadow-cola)"/>
+            <ellipse cx="200" cy="126" rx="110" ry="84" fill="#FFFFFF"/>
             <ellipse cx="200" cy="126" rx="88" ry="64" fill="#FBF7F2" stroke="#EDE5DB" stroke-width="2"/>
-            <!-- 焦糖色鸡翅（3只整齐排列） -->
             <g transform="translate(132, 92) rotate(-18)">
               <rect width="74" height="32" rx="16" fill="#9A3F1B"/>
               <path d="M18 8 L28 24 M36 8 L46 24" stroke="#6E280D" stroke-width="3" stroke-linecap="round"/>
@@ -414,416 +630,306 @@
             <g transform="translate(198, 134) rotate(-10)">
               <rect width="72" height="32" rx="16" fill="#8D3615"/>
               <path d="M18 8 L28 24 M36 8 L46 24" stroke="#61220A" stroke-width="3" stroke-linecap="round"/>
-              <ellipse cx="32" cy="10" rx="12" ry="3" fill="#FFFFFF" opacity="0.28"/>
             </g>
-            <!-- 白芝麻点缀 -->
-            <circle cx="176" cy="104" r="2" fill="#FFF7E6"/>
-            <circle cx="192" cy="124" r="2" fill="#FFF7E6"/>
-            <circle cx="212" cy="128" r="2" fill="#FFF7E6"/>
-            <circle cx="228" cy="144" r="2" fill="#FFF7E6"/>
-            <circle cx="204" cy="148" r="2" fill="#FFF7E6"/>
-            <circle cx="164" cy="116" r="2" fill="#FFF7E6"/>
+            <circle cx="176" cy="104" r="2" fill="#FFF7E6"/><circle cx="192" cy="124" r="2" fill="#FFF7E6"/>
+            <circle cx="212" cy="128" r="2" fill="#FFF7E6"/><circle cx="228" cy="144" r="2" fill="#FFF7E6"/>
           </svg>
         `,
         'garlic-broccoli': `
           <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg-broc" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ECF4EE"/>
-                <stop offset="100%" stop-color="#D7E8DC"/>
+                <stop offset="0%" stop-color="#ECF4EE"/><stop offset="100%" stop-color="#D7E8DC"/>
               </linearGradient>
-              <filter id="shadow-broc" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2E5438" flood-opacity="0.14"/>
-              </filter>
             </defs>
             <rect width="400" height="240" fill="url(#bg-broc)"/>
-            <circle cx="62" cy="54" r="26" fill="#FFFFFF" opacity="0.45"/>
-            <circle cx="346" cy="186" r="32" fill="#FFFFFF" opacity="0.4"/>
-            <!-- 清新白瓷盘 -->
-            <ellipse cx="200" cy="126" rx="108" ry="84" fill="#FFFFFF" filter="url(#shadow-broc)"/>
+            <ellipse cx="200" cy="126" rx="108" ry="84" fill="#FFFFFF"/>
             <ellipse cx="200" cy="126" rx="86" ry="64" fill="#F8FBF9" stroke="#E4EFE7" stroke-width="2"/>
-            <!-- 西兰花小朵 -->
             <g fill="#428552">
-              <circle cx="166" cy="112" r="20"/>
-              <circle cx="186" cy="100" r="22"/>
-              <circle cx="212" cy="102" r="21"/>
-              <circle cx="234" cy="118" r="20"/>
-              <circle cx="174" cy="138" r="20"/>
-              <circle cx="204" cy="142" r="22"/>
-              <circle cx="228" cy="138" r="18"/>
+              <circle cx="166" cy="112" r="20"/><circle cx="186" cy="100" r="22"/><circle cx="212" cy="102" r="21"/>
+              <circle cx="234" cy="118" r="20"/><circle cx="174" cy="138" r="20"/><circle cx="204" cy="142" r="22"/>
             </g>
-            <!-- 西兰花亮部层次 -->
             <g fill="#59A36B">
-              <circle cx="162" cy="108" r="12"/>
-              <circle cx="188" cy="96" r="13"/>
-              <circle cx="214" cy="98" r="12"/>
-              <circle cx="236" cy="115" r="11"/>
-              <circle cx="172" cy="135" r="11"/>
-              <circle cx="204" cy="138" r="13"/>
+              <circle cx="162" cy="108" r="12"/><circle cx="188" cy="96" r="13"/><circle cx="214" cy="98" r="12"/>
+              <circle cx="236" cy="115" r="11"/><circle cx="204" cy="138" r="13"/>
             </g>
-            <!-- 金黄蒜蓉碎 -->
             <g fill="#F4D37B">
-              <rect x="178" y="114" width="6" height="5" rx="2" transform="rotate(15 181 116)"/>
-              <rect x="200" y="106" width="7" height="5" rx="2" transform="rotate(-12 203 108)"/>
-              <rect x="218" y="124" width="6" height="5" rx="2" transform="rotate(22 221 126)"/>
-              <rect x="188" y="132" width="7" height="5" rx="2" transform="rotate(-8 191 134)"/>
-              <rect x="164" y="122" width="5" height="5" rx="2"/>
-              <rect x="208" y="142" width="6" height="4" rx="2"/>
+              <rect x="178" y="114" width="6" height="5" rx="2"/><rect x="200" y="106" width="7" height="5" rx="2"/>
+              <rect x="218" y="124" width="6" height="5" rx="2"/><rect x="188" y="132" width="7" height="5" rx="2"/>
             </g>
-            <!-- 红椒丝点缀 -->
-            <path d="M192 118 L206 122" stroke="#D95D39" stroke-width="3" stroke-linecap="round"/>
-            <path d="M214 112 L224 106" stroke="#D95D39" stroke-width="3" stroke-linecap="round"/>
           </svg>
         `,
         'sour-spicy-potato': `
           <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg-potato" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FBF5E6"/>
-                <stop offset="100%" stop-color="#F2E2BE"/>
+                <stop offset="0%" stop-color="#FBF5E6"/><stop offset="100%" stop-color="#F2E2BE"/>
               </linearGradient>
-              <filter id="shadow-potato" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#8A6C2F" flood-opacity="0.14"/>
-              </filter>
             </defs>
             <rect width="400" height="240" fill="url(#bg-potato)"/>
-            <circle cx="56" cy="58" r="24" fill="#FFFFFF" opacity="0.45"/>
-            <circle cx="348" cy="184" r="30" fill="#FFFFFF" opacity="0.4"/>
-            <!-- 陶瓷浅盘 -->
-            <ellipse cx="200" cy="126" rx="110" ry="84" fill="#FFFFFF" filter="url(#shadow-potato)"/>
+            <ellipse cx="200" cy="126" rx="110" ry="84" fill="#FFFFFF"/>
             <ellipse cx="200" cy="126" rx="88" ry="64" fill="#FCF9F2" stroke="#EFE8D8" stroke-width="2"/>
-            <!-- 爽脆土豆丝线条群 -->
             <g stroke="#EBC66C" stroke-width="4.5" stroke-linecap="round" fill="none">
-              <path d="M138 118 Q174 96 226 106"/>
-              <path d="M144 132 Q196 108 254 118"/>
-              <path d="M148 144 Q198 124 252 134"/>
-              <path d="M158 154 Q202 140 244 148"/>
-              <path d="M156 102 Q204 88 248 102"/>
+              <path d="M138 118 Q174 96 226 106"/><path d="M144 132 Q196 108 254 118"/>
+              <path d="M148 144 Q198 124 252 134"/><path d="M158 154 Q202 140 244 148"/>
             </g>
             <g stroke="#F5D98B" stroke-width="4" stroke-linecap="round" fill="none">
-              <path d="M142 126 Q188 112 246 124"/>
-              <path d="M154 138 Q204 118 256 128"/>
-              <path d="M164 110 Q208 98 242 112"/>
-              <path d="M168 148 Q208 134 238 142"/>
+              <path d="M142 126 Q188 112 246 124"/><path d="M154 138 Q204 118 256 128"/>
             </g>
-            <!-- 红干辣椒丝 -->
             <path d="M174 114 Q188 108 200 115" stroke="#D13B2A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
             <path d="M214 132 Q228 126 240 133" stroke="#D13B2A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-            <!-- 青椒丝/葱丝点缀 -->
             <path d="M188 134 Q202 128 214 134" stroke="#53945E" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <path d="M162 126 Q174 122 184 127" stroke="#53945E" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        `,
+        'default': `
+          <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg-def" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F6EFE6"/><stop offset="100%" stop-color="#EADCCF"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="240" fill="url(#bg-def)"/>
+            <circle cx="64" cy="56" r="24" fill="#FFFFFF" opacity="0.45"/>
+            <circle cx="340" cy="186" r="30" fill="#FFFFFF" opacity="0.35"/>
+            <ellipse cx="200" cy="128" rx="96" ry="74" fill="#FFFFFF"/>
+            <ellipse cx="200" cy="128" rx="74" ry="56" fill="#FAF7F2" stroke="#EAE3D9" stroke-width="2"/>
+            <path d="M168 128 C168 108, 232 108, 232 128 Z" fill="#D45D3B" opacity="0.85"/>
+            <circle cx="200" cy="104" r="6" fill="#D45D3B"/>
+            <rect x="160" y="128" width="80" height="6" rx="3" fill="#B84A2B"/>
           </svg>
         `
       };
-      return svgs[id] || svgs['tomato-egg'];
+      return svgs[id] || svgs['default'];
     }
 
     /**
-     * 2. 内置 6 道经典家常菜完整数据（基准份量：2人份）
-     * amount 为数字时支持随 1人份 / 2人份 / 4人份 自动换算
+     * 2. 内置 6 道精选家常菜默认数据
      */
-    const RECIPES = [
+    const DEFAULT_RECIPES = [
       {
         id: 'tomato-egg',
         name: '番茄炒蛋',
-        category: '快手菜',
-        difficulty: '新手',
+        category: '快手小炒',
+        difficulty: '新手友好',
         timeMinutes: 10,
         baseServings: 2,
         summary: '国民级下饭快手菜，鸡蛋蓬松嫩滑，番茄沙甜出汁，拌米饭一绝。',
-        ingredients: {
-          main: [
-            { name: '成熟番茄（西红柿）', amount: 2, unit: '个' },
-            { name: '新鲜鸡蛋', amount: 3, unit: '个' },
-            { name: '小葱', amount: 1, unit: '根' }
-          ],
-          seasoning: [
-            { name: '食用油', amount: 2, unit: '勺' },
-            { name: '食盐', amount: 3, unit: '克' },
-            { name: '白砂糖', amount: 1, unit: '小勺' },
-            { name: '清水（打蛋用）', amount: 1, unit: '勺' }
-          ]
-        },
-        steps: [
-          {
-            title: '番茄划十字烫去外皮',
-            desc: '番茄洗净，顶部用刀轻划十字，放入大碗中倒入刚烧开的沸水浸泡 1 分钟，轻松撕去外皮后切成滚刀块（去皮后更容易炒出沙甜浓汁）。',
-            timerMinutes: 1
-          },
-          {
-            title: '调制嫩滑蛋液',
-            desc: '鸡蛋打入碗中，加入 1 勺清水和少许食盐，用筷子顺着一个方向充分打散至表面起细密泡沫。加水是鸡蛋炒出来蓬松鲜嫩的关键。'
-          },
-          {
-            title: '热锅滑炒鸡蛋盛出',
-            desc: '锅中倒油烧至微热，倒入蛋液，待底部稍微定型后用锅铲轻轻推散，炒至 8 成熟（表面还带一点湿润蛋液）立刻盛出备用，切忌炒老。'
-          },
-          {
-            title: '煸炒番茄出浓汁',
-            desc: '锅中留少许底油，放入葱白爆香，倒入番茄块中火翻炒，加入食盐和白砂糖帮助番茄快速出汁，用锅铲轻轻按压炒出浓稠的红汤。'
-          },
-          {
-            title: '合炒均匀撒葱花',
-            desc: '将盛出的鸡蛋倒回锅中，快速翻炒 15 秒让鸡蛋充分吸饱番茄汁，关火撒上翠绿葱花即可装盘。'
-          }
+        tags: ['快手', '下饭', '零失败'],
+        coverImage: '',
+        ingredients: [
+          { name: '成熟番茄（西红柿）', amount: 2, unit: '个' },
+          { name: '新鲜鸡蛋', amount: 3, unit: '个' },
+          { name: '小葱', amount: 1, unit: '根' },
+          { name: '食用油', amount: 2, unit: '勺' },
+          { name: '食盐', amount: 3, unit: '克' },
+          { name: '白砂糖', amount: 1, unit: '小勺' },
+          { name: '清水（打蛋用）', amount: 1, unit: '勺' }
         ],
-        tips: '一定要「先炒蛋、再炒番茄、最后合炒」，这样鸡蛋不会发黑发老。如果番茄偏酸，加一小勺白糖既能中和酸味，又能大大提升鲜甜感。'
+        steps: [
+          { title: '番茄划十字烫去外皮', desc: '番茄顶部轻划十字，沸水浸泡 1 分钟撕去外皮，切成滚刀块更容易炒出浓汁。', timerMinutes: 1, image: '' },
+          { title: '调制嫩滑蛋液', desc: '鸡蛋打散，加入 1 勺清水和少许食盐顺时针搅匀至表面起细密泡沫。', timerMinutes: null, image: '' },
+          { title: '热锅滑炒鸡蛋盛出', desc: '油热后倒入蛋液，底部定型后轻推至 8 成熟立刻盛出备用，切忌炒老。', timerMinutes: null, image: '' },
+          { title: '煸炒番茄出浓汁', desc: '锅留底油爆香葱白，倒入番茄加盐和白糖按压炒出沙甜浓汤。', timerMinutes: null, image: '' },
+          { title: '合炒均匀撒葱花', desc: '倒回鸡蛋快速翻炒 15 秒吸饱汤汁，关火撒葱花装盘。', timerMinutes: null, image: '' }
+        ],
+        tips: '一定要「先炒蛋、再炒番茄、最后合炒」，加一小勺白糖能中和番茄酸味并提升鲜甜感。'
       },
       {
         id: 'braised-pork',
-        name: '红烧肉',
-        category: '硬菜',
-        difficulty: '进阶',
+        name: '秘制红烧肉',
+        category: '硬菜下饭',
+        difficulty: '功夫硬菜',
         timeMinutes: 60,
         baseServings: 2,
         summary: '肥而不腻、瘦而不柴，色泽红亮诱人，入口即化的经典家宴硬菜。',
-        ingredients: {
-          main: [
-            { name: '精品五花肉', amount: 500, unit: '克' },
-            { name: '生姜', amount: 4, unit: '片' },
-            { name: '大葱', amount: 2, unit: '段' }
-          ],
-          seasoning: [
-            { name: '冰糖', amount: 25, unit: '克' },
-            { name: '料酒', amount: 2, unit: '勺' },
-            { name: '生抽', amount: 2, unit: '勺' },
-            { name: '老抽', amount: 0.5, unit: '勺' },
-            { name: '八角', amount: 1, unit: '颗' },
-            { name: '香叶', amount: 2, unit: '片' },
-            { name: '温开水', amount: 600, unit: '毫升' }
-          ]
-        },
-        steps: [
-          {
-            title: '五花肉切块冷水焯水',
-            desc: '五花肉切成约 2.5 厘米见方的块。冷水下锅，加入一半姜片、葱段和 1 勺料酒，大火煮开后撇去浮沫，捞出用温水冲洗干净并彻底沥干水分。'
-          },
-          {
-            title: '小火煸出多余油脂',
-            desc: '锅中不放油（或仅刷极薄一层油），放入沥干的五花肉块，中小火慢慢煸炒至四面微黄、逼出部分猪油，盛出肉块，锅中多余猪油倒出留少量底油。'
-          },
-          {
-            title: '小火炒出琥珀色糖色',
-            desc: '利用锅中底油，放入冰糖开最小火不停搅动，待冰糖融化并由浅黄变成琥珀色、冒出细密小泡时，立刻倒入五花肉快速翻炒，让每块肉均匀裹上糖色。'
-          },
-          {
-            title: '加香料与温水小火慢炖',
-            desc: '放入剩余姜片、葱段、八角、香叶，淋入料酒、生抽、老抽炒香，倒入没过肉块的温开水（切忌加冷水）。大火烧开后转最小火，盖上锅盖慢炖 40 分钟。',
-            timerMinutes: 40
-          },
-          {
-            title: '挑出香料大火收汁',
-            desc: '炖至肉质软糯后，挑出八角、香叶和葱姜，转中大火不停翻炒收汁，直到汤汁变得浓稠发亮、紧紧裹在肉块上即可出锅。'
-          }
+        tags: ['硬菜', '浓油赤酱', '宴客'],
+        coverImage: '',
+        ingredients: [
+          { name: '精品五花肉', amount: 500, unit: '克' },
+          { name: '生姜', amount: 4, unit: '片' },
+          { name: '大葱', amount: 2, unit: '段' },
+          { name: '冰糖', amount: 25, unit: '克' },
+          { name: '料酒', amount: 2, unit: '勺' },
+          { name: '生抽', amount: 2, unit: '勺' },
+          { name: '老抽', amount: 0.5, unit: '勺' },
+          { name: '八角香叶', amount: null, unit: '适量' },
+          { name: '温开水', amount: 600, unit: '毫升' }
         ],
-        tips: '焯水和炖煮中途一定要用「温热水」，冷水会让肉质骤然收缩变柴；炒糖色时火候宁小勿大，一旦发黑就会发苦。'
+        steps: [
+          { title: '五花肉切块冷水焯水', desc: '五花肉切 2.5cm 方块，冷水下锅加姜片料酒煮开撇浮沫，捞出温水洗净沥干。', timerMinutes: null, image: '' },
+          { title: '小火煸出多余油脂', desc: '锅中不放油，中小火慢煸五花肉至四面微黄、逼出猪油后盛出。', timerMinutes: null, image: '' },
+          { title: '小火炒出琥珀色糖色', desc: '留少许底油，最小火融化冰糖至琥珀色冒小泡，立刻倒入肉块翻炒上色。', timerMinutes: null, image: '' },
+          { title: '加香料温水小火慢炖', desc: '加葱姜香料、生抽老抽炒香，倒入没过肉块的温开水，大火烧开转最小火焖炖 40 分钟。', timerMinutes: 40, image: '' },
+          { title: '挑出香料大火收汁', desc: '肉质软糯后挑出香料，转中大火不停翻炒至汤汁浓稠发亮裹在肉上即可。', timerMinutes: null, image: '' }
+        ],
+        tips: '焯水和炖煮全程必须用温热水，冷水会让肉质骤然收缩变柴；炒糖色火候宁小勿大。'
       },
       {
         id: 'kungpao-chicken',
         name: '宫保鸡丁',
-        category: '下饭菜',
-        difficulty: '中等',
+        category: '硬菜下饭',
+        difficulty: '家常进阶',
         timeMinutes: 20,
         baseServings: 2,
         summary: '糊辣荔枝口经典川菜，鸡丁滑嫩、花生酥脆，酸甜微辣超级下饭。',
-        ingredients: {
-          main: [
-            { name: '鸡腿肉（或鸡胸肉）', amount: 300, unit: '克' },
-            { name: '熟花生米', amount: 50, unit: '克' },
-            { name: '大葱（切小段）', amount: 1, unit: '根' },
-            { name: '干辣椒（剪段）', amount: 6, unit: '个' }
-          ],
-          seasoning: [
-            { name: '生抽', amount: 2, unit: '勺' },
-            { name: '香醋', amount: 2, unit: '勺' },
-            { name: '白砂糖', amount: 1.5, unit: '勺' },
-            { name: '料酒', amount: 1, unit: '勺' },
-            { name: '玉米淀粉', amount: 1.5, unit: '勺' },
-            { name: '花椒粒', amount: 10, unit: '粒' },
-            { name: '蒜末姜末', amount: 1, unit: '勺' }
-          ]
-        },
-        steps: [
-          {
-            title: '鸡丁切块上浆腌制',
-            desc: '鸡腿肉去骨切成 1.5 厘米小丁，加 1 勺料酒、半勺生抽、半勺玉米淀粉和少许食用油抓拌均匀，腌制 10 分钟锁住水分。',
-            timerMinutes: 10
-          },
-          {
-            title: '提前调好宫保碗汁',
-            desc: '取一个小碗，加入 1.5 勺生抽、2 勺香醋、1.5 勺白砂糖、1 勺玉米淀粉和 2 勺清水搅拌均匀，提前备好以免炒制时手忙脚乱。'
-          },
-          {
-            title: '热锅滑炒鸡丁至变色',
-            desc: '锅中倒稍多一点油烧至五成热，下入腌好的鸡丁快速滑散，炒至表面完全变白（约 7 成熟）立刻盛出备用。'
-          },
-          {
-            title: '炝香干辣椒与葱段',
-            desc: '锅留底油，小火放入花椒和干辣椒段煸出糊辣香气，加入姜蒜末和大葱段翻炒几下，再倒入鸡丁大火翻炒。'
-          },
-          {
-            title: '淋入宫保汁并加花生米',
-            desc: '将碗汁再次搅匀后沿锅边淋入，大火快速翻炒至汤汁浓稠包裹鸡丁，关火前最后倒入熟花生米颠匀即可出锅。'
-          }
+        tags: ['川菜', '酸甜微辣', '下饭'],
+        coverImage: '',
+        ingredients: [
+          { name: '去骨鸡腿肉', amount: 300, unit: '克' },
+          { name: '熟花生米', amount: 50, unit: '克' },
+          { name: '大葱（切小段）', amount: 1, unit: '根' },
+          { name: '干辣椒', amount: 6, unit: '个' },
+          { name: '生抽', amount: 2, unit: '勺' },
+          { name: '香醋', amount: 2, unit: '勺' },
+          { name: '白砂糖', amount: 1.5, unit: '勺' },
+          { name: '玉米淀粉', amount: 1.5, unit: '勺' }
         ],
-        tips: '熟花生米一定要在「出锅前最后一步」放入，拌匀立刻关火装盘，这样才能保持香脆不回软！选用去骨鸡腿肉口感比鸡胸肉更嫩滑。'
+        steps: [
+          { title: '鸡丁上浆腌制', desc: '鸡腿肉切 1.5cm 小丁，加料酒、半勺生抽、半勺淀粉和少许油抓匀腌制 10 分钟。', timerMinutes: 10, image: '' },
+          { title: '提前调好宫保碗汁', desc: '碗中混合 1.5 勺生抽、2 勺香醋、1.5 勺糖、1 勺淀粉和 2 勺清水搅匀备用。', timerMinutes: null, image: '' },
+          { title: '热锅滑炒鸡丁', desc: '五成热油下鸡丁快速滑散至表面变白（约 7 成熟）立刻盛出。', timerMinutes: null, image: '' },
+          { title: '炝香辣椒与葱段', desc: '小火煸香花椒干辣椒，加姜蒜末和大葱段翻炒，再倒入鸡丁大火翻炒。', timerMinutes: null, image: '' },
+          { title: '淋汁并加花生米', desc: '沿锅边淋入搅匀的碗汁大火收浓，关火前倒入熟花生米颠匀出锅。', timerMinutes: null, image: '' }
+        ],
+        tips: '熟花生米一定要在出锅前最后一步放入，才能保持酥脆不回软！'
       },
       {
         id: 'cola-wings',
         name: '可乐鸡翅',
-        category: '快手菜',
-        difficulty: '新手',
+        category: '快手小炒',
+        difficulty: '新手友好',
         timeMinutes: 25,
         baseServings: 2,
-        summary: '零失败的居家必学菜，外皮焦香带甜、肉质鲜嫩多汁，大人小孩都爱吃。',
-        ingredients: {
-          main: [
-            { name: '鸡翅中', amount: 8, unit: '个' },
-            { name: '可乐（含糖经典款）', amount: 330, unit: '毫升' },
-            { name: '生姜', amount: 4, unit: '片' }
-          ],
-          seasoning: [
-            { name: '生抽', amount: 2, unit: '勺' },
-            { name: '老抽', amount: 0.5, unit: '勺' },
-            { name: '料酒', amount: 1, unit: '勺' },
-            { name: '熟白芝麻', amount: 1, unit: '小撮' }
-          ]
-        },
-        steps: [
-          {
-            title: '鸡翅划刀并冷水焯水',
-            desc: '鸡翅中洗净，两面各斜划两刀方便入味。冷水下锅，放一半姜片和 1 勺料酒，大火煮开 2 分钟撇去浮沫，捞出洗净并用厨房纸擦干表面水分。'
-          },
-          {
-            title: '小火煎至两面金黄',
-            desc: '锅中放极少油，将鸡翅正面朝下平铺入锅，中小火慢煎，待一面呈焦糖金黄色后翻面，煎至两面金黄微焦。'
-          },
-          {
-            title: '加调料与可乐焖煮',
-            desc: '放入剩余姜片，沿锅边淋入生抽和老抽炒匀上色，倒入一听可乐（刚好没过鸡翅即可），大火烧开后转中小火加盖焖煮 15 分钟。',
-            timerMinutes: 15
-          },
-          {
-            title: '大火收汁撒芝麻',
-            desc: '打开锅盖转大火收汁，期间不断翻动防止糊锅。待汤汁变得浓稠起大泡、均匀挂在鸡翅表面时关火装盘，撒上白芝麻即可。'
-          }
+        summary: '零失败居家必学菜，外皮焦香带甜、肉质鲜嫩多汁，大人小孩都爱吃。',
+        tags: ['焦糖甜口', '零失败', '孩子最爱'],
+        coverImage: '',
+        ingredients: [
+          { name: '鸡翅中', amount: 8, unit: '个' },
+          { name: '经典含糖可乐', amount: 330, unit: '毫升' },
+          { name: '生姜', amount: 4, unit: '片' },
+          { name: '生抽', amount: 2, unit: '勺' },
+          { name: '老抽', amount: 0.5, unit: '勺' },
+          { name: '料酒', amount: 1, unit: '勺' },
+          { name: '熟白芝麻', amount: null, unit: '适量' }
         ],
-        tips: '一定要使用普通含糖可乐，无糖可乐无法炒出浓稠发亮的焦糖挂汁效果；煎鸡翅前擦干水分可以避免热油飞溅。'
+        steps: [
+          { title: '鸡翅划刀焯水', desc: '鸡翅两面斜划两刀，冷水下锅加姜片料酒煮开 2 分钟撇浮沫，洗净擦干水分。', timerMinutes: 2, image: '' },
+          { title: '小火煎至两面金黄', desc: '少油将鸡翅正面朝下平铺，中小火慢煎至两面呈诱人焦糖金黄色。', timerMinutes: null, image: '' },
+          { title: '加调料与可乐焖煮', desc: '淋入生抽老抽上色，倒入一听可乐，烧开后转中小火加盖焖煮 15 分钟。', timerMinutes: 15, image: '' },
+          { title: '大火收汁撒芝麻', desc: '开盖转大火不停翻动收汁，至汤汁浓稠挂满鸡翅关火撒白芝麻。', timerMinutes: null, image: '' }
+        ],
+        tips: '需使用含糖可乐才能炒出浓稠发亮的焦糖挂汁效果；煎前擦干水分防溅油。'
       },
       {
         id: 'garlic-broccoli',
         name: '蒜蓉西兰花',
-        category: '素菜',
-        difficulty: '新手',
+        category: '素食清口',
+        difficulty: '新手友好',
         timeMinutes: 12,
         baseServings: 2,
         summary: '色泽翠绿欲滴、口感爽脆清甜，蒜香浓郁且低脂健康的日常素菜。',
-        ingredients: {
-          main: [
-            { name: '新鲜西兰花', amount: 1, unit: '颗' },
-            { name: '大蒜（剁成蒜末）', amount: 5, unit: '瓣' }
-          ],
-          seasoning: [
-            { name: '食用油', amount: 1.5, unit: '勺' },
-            { name: '蚝油', amount: 1, unit: '勺' },
-            { name: '食盐', amount: 3, unit: '克' },
-            { name: '玉米淀粉（勾薄芡）', amount: 0.5, unit: '勺' }
-          ]
-        },
-        steps: [
-          {
-            title: '切小朵淡盐水浸泡清洗',
-            desc: '西兰花用小刀沿茎部分成大小均匀的小朵，放入清水中加一小勺盐浸泡 10 分钟，帮助去除花蕾缝隙中的杂质，再冲洗沥干。',
-            timerMinutes: 10
-          },
-          {
-            title: '沸水滴油焯水保翠绿',
-            desc: '烧一锅宽水，水开后加入少许盐和几滴食用油，放入西兰花焯烫 1 分钟，看到颜色变得极其翠绿立刻捞出沥干。',
-            timerMinutes: 1
-          },
-          {
-            title: '小火爆香蒜蓉',
-            desc: '锅中倒油烧热，转小火放入一半蒜末慢慢煸炒出浓郁蒜香（注意不要炒焦发苦）。'
-          },
-          {
-            title: '快炒勾薄芡出锅',
-            desc: '倒入沥干的西兰花转大火翻炒 20 秒，加入蚝油、少许盐和剩余的生蒜末，淋入少许水淀粉翻炒均匀，让蒜香与亮泽薄芡挂在花朵上即可。'
-          }
+        tags: ['低脂健康', '翠绿爽脆', '素食'],
+        coverImage: '',
+        ingredients: [
+          { name: '新鲜西兰花', amount: 1, unit: '颗' },
+          { name: '大蒜（剁末）', amount: 5, unit: '瓣' },
+          { name: '蚝油', amount: 1, unit: '勺' },
+          { name: '食盐', amount: 3, unit: '克' },
+          { name: '玉米淀粉（勾薄芡）', amount: 0.5, unit: '勺' }
         ],
-        tips: '焯水时加「盐 + 几滴油」是饭店让青菜保持翠绿发亮的秘诀；蒜末分两次放（一半爆香、一半出锅前放），蒜香层次会更丰富。'
+        steps: [
+          { title: '淡盐水浸泡清洗', desc: '西兰花切小朵，放淡盐水中浸泡 10 分钟去除缝隙杂质，冲洗沥干。', timerMinutes: 10, image: '' },
+          { title: '沸水滴油焯水保翠绿', desc: '水开加少许盐和几滴食用油，放入西兰花焯烫 1 分钟变翠绿立刻捞出。', timerMinutes: 1, image: '' },
+          { title: '小火爆香一半蒜蓉', desc: '油热转小火放一半蒜末煸出蒜香，注意不要炒焦发苦。', timerMinutes: null, image: '' },
+          { title: '快炒勾薄芡出锅', desc: '倒入西兰花大火翻炒，加蚝油、盐和剩余生蒜末，淋少许水淀粉翻匀出锅。', timerMinutes: null, image: '' }
+        ],
+        tips: '焯水加「盐 + 几滴油」是青菜翠绿发亮的秘诀；蒜末分两次放蒜香更有层次。'
       },
       {
         id: 'sour-spicy-potato',
         name: '酸辣土豆丝',
-        category: '素菜',
-        difficulty: '新手',
+        category: '素食清口',
+        difficulty: '新手友好',
         timeMinutes: 15,
         baseServings: 2,
         summary: '根根分明、清脆爽口，酸辣开胃，检验家常炒菜火候的国民素菜。',
-        ingredients: {
-          main: [
-            { name: '黄心脆土豆', amount: 2, unit: '个' },
-            { name: '干辣椒（切丝）', amount: 4, unit: '个' },
-            { name: '青椒（切丝配色）', amount: 0.5, unit: '个' }
-          ],
-          seasoning: [
-            { name: '白醋（或陈醋）', amount: 2, unit: '勺' },
-            { name: '大蒜（切片）', amount: 3, unit: '瓣' },
-            { name: '食盐', amount: 3, unit: '克' },
-            { name: '白砂糖', amount: 0.5, unit: '小勺' },
-            { name: '食用油', amount: 2, unit: '勺' }
-          ]
-        },
-        steps: [
-          {
-            title: '切均匀细丝并泡水去淀粉',
-            desc: '土豆去皮先切薄片再切均匀细丝（尽量手切，比擦丝更爽脆）。切好后立刻放入清水中淘洗 2 遍并浸泡 5 分钟，洗掉表面多余淀粉后彻底沥干。',
-            timerMinutes: 5
-          },
-          {
-            title: '猛火炝香蒜片干辣椒',
-            desc: '炒锅充分烧热后倒油，放入蒜片和干辣椒丝，用中小火快速煸出香辣味。'
-          },
-          {
-            title: '大火快炒土豆丝',
-            desc: '立刻转最大火，倒入完全沥干的土豆丝和青椒丝，快速翻炒约 1 分钟至土豆丝呈现微微透明感。'
-          },
-          {
-            title: '沿锅边烹醋调味出锅',
-            desc: '沿炽热的锅边淋入白醋激发醋香，迅速加入食盐和少许白糖提鲜，大火翻炒 15 秒均匀入味即可出锅。'
-          }
+        tags: ['开胃', '脆爽', '素食'],
+        coverImage: '',
+        ingredients: [
+          { name: '黄心脆土豆', amount: 2, unit: '个' },
+          { name: '干辣椒（切丝）', amount: 4, unit: '个' },
+          { name: '青椒（切丝）', amount: 0.5, unit: '个' },
+          { name: '白醋（或陈醋）', amount: 2, unit: '勺' },
+          { name: '大蒜（切片）', amount: 3, unit: '瓣' },
+          { name: '食盐', amount: 3, unit: '克' }
         ],
-        tips: '想要土豆丝不粘锅又脆爽，记住三个要点：洗净淀粉、彻底沥干、全程大火快炒，且醋一定要「沿锅边淋入」激出香味！'
+        steps: [
+          { title: '切细丝泡水去淀粉', desc: '土豆手切均匀细丝，清水淘洗 2 遍并浸泡 5 分钟洗去表面淀粉，彻底沥干。', timerMinutes: 5, image: '' },
+          { title: '猛火炝香蒜片辣椒', desc: '热锅倒油，中小火快速煸出蒜片和干辣椒丝的香辣味。', timerMinutes: null, image: '' },
+          { title: '大火快炒土豆丝', desc: '转最大火倒入沥干的土豆丝和青椒丝，快速翻炒约 1 分钟至微微透明。', timerMinutes: null, image: '' },
+          { title: '沿锅边烹醋调味', desc: '沿炽热锅边淋入白醋激发醋香，加盐和少许白糖翻炒 15 秒出锅。', timerMinutes: null, image: '' }
+        ],
+        tips: '洗净淀粉、彻底沥干、全程大火快炒，醋沿锅边淋入，土豆丝就能根根脆爽！'
       }
     ];
 
-    const CATEGORIES = ['全部', '快手菜', '下饭菜', '素菜', '硬菜'];
+    const CATEGORIES = ['全部', '快手小炒', '硬菜下饭', '素食清口', '汤羹甜品', '我的收藏'];
+    const STORAGE_KEY_RECIPES = 'rc_editorial_recipes_v2';
+    const STORAGE_KEY_FAVS = 'rc_editorial_favs_v2';
 
     /**
-     * 3. 应用全局状态
+     * 3. 全局状态
      */
     const state = {
-      navMode: 'all',           // 'all' | 'favorites'
-      category: '全部',
-      searchQuery: '',
-      activeRecipeId: null,     // null 表示列表页，有值表示详情页
-      servings: 2,              // 1 | 2 | 4
+      recipes: loadRecipes(),
       favorites: loadFavorites(),
-      checkedIngredients: {},   // { [recipeId]: Set<string> }
-      completedSteps: {},       // { [recipeId]: Set<number> }
+      category: '全部',
+      sortBy: 'default',
+      searchQuery: '',
+      activeDetailId: null,
+      detailServings: 2,
+      checkedIngredients: {}, // { [recipeId]: Set<number> }
+      completedSteps: {},     // { [recipeId]: Set<number> }
+      // 编辑器临时状态
+      editingId: null,        // null 为新建，string 为编辑已有
+      draftCoverImage: '',
+      draftIngredients: [],
+      draftSteps: [],
+      // 计时器状态
       timer: {
-        active: false,
+        expanded: false,
         running: false,
-        totalSeconds: 0,
-        remainingSeconds: 0,
-        label: '',
+        totalSeconds: 300,
+        remainingSeconds: 300,
+        label: '自定义或从步骤一键开启',
         intervalId: null
       }
     };
 
+    function loadRecipes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RECIPES);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+    }
+
+    function saveRecipes() {
+      try {
+        localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(state.recipes));
+        return true;
+      } catch (e) {
+        showToast('本地存储空间已满，请适当减少图片数量或大小');
+        return false;
+      }
+    }
+
     function loadFavorites() {
       try {
-        const raw = localStorage.getItem('rc_favorites_v1');
+        const raw = localStorage.getItem(STORAGE_KEY_FAVS);
         return raw ? new Set(JSON.parse(raw)) : new Set();
       } catch (e) {
         return new Set();
@@ -832,221 +938,267 @@
 
     function saveFavorites() {
       try {
-        localStorage.setItem('rc_favorites_v1', JSON.stringify([...state.favorites]));
-      } catch (e) {
-        // 忽略隐私模式存储限制
-      }
+        localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify([...state.favorites]));
+      } catch (e) {}
     }
 
     /**
-     * 4. 工具函数：份量智能换算、Toast 提示、Web Audio 提示音
+     * 4. 工具函数：图片 Canvas 压缩、份量换算、Toast、Confirm、提示音
      */
-    function formatScaledAmount(baseAmount, baseServings, targetServings) {
-      if (typeof baseAmount !== 'number') return baseAmount;
-      const val = (baseAmount * targetServings) / baseServings;
-      // 保留最多1位小数，去掉多余 .0
+    function compressImageFile(file, maxWidth = 1000, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('请选择有效的图片文件'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('图片读取失败'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('图片解析失败'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            try {
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              resolve(dataUrl);
+            } catch (err) {
+              reject(new Error('图片压缩失败'));
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatScaledAmount(amount, baseServings, targetServings) {
+      if (amount === null || amount === undefined || amount === '' || isNaN(Number(amount))) {
+        return '';
+      }
+      const val = (Number(amount) * targetServings) / (baseServings || 2);
       const rounded = Math.round(val * 10) / 10;
       return Number.isInteger(rounded) ? String(rounded) : String(rounded);
     }
 
     let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      toastText.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2400);
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2500);
     }
 
-    // 温和的厨房计时结束提示音（纯 Web Audio API，无外部链接）
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      modal.classList.remove('hidden');
+
+      const okBtn = document.getElementById('confirmOkBtn');
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+      okBtn.onclick = () => { cleanup(); onConfirm(); };
+      cancelBtn.onclick = cleanup;
+    }
+
     function playChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
-        notes.forEach((freq, idx) => {
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.45);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.18);
-          osc.stop(ctx.currentTime + idx * 0.18 + 0.5);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
         });
-      } catch (e) {
-        // 浏览器自动播放限制时静默降级
-      }
+      } catch (e) {}
     }
 
-    function getDifficultyBadgeClass(difficulty) {
-      if (difficulty === '新手') return 'bg-sage-soft text-sage';
-      if (difficulty === '中等') return 'bg-amberwarm-soft text-amberwarm';
+    function getDifficultyRank(diff) {
+      if (diff === '新手友好') return 1;
+      if (diff === '家常进阶') return 2;
+      return 3;
+    }
+
+    function getDifficultyStyle(diff) {
+      if (diff === '新手友好') return 'bg-sage-soft text-sage';
+      if (diff === '家常进阶') return 'bg-amberwarm-soft text-amberwarm';
       return 'bg-terracotta-soft text-terracotta';
     }
 
-    /**
-     * 5. 渲染顶部导航状态与分类筛选栏
-     */
-    function renderNavState() {
-      document.querySelectorAll('.nav-mode-btn').forEach(btn => {
-        const mode = btn.dataset.navMode;
-        const isActive = state.navMode === mode && !state.activeRecipeId;
-        if (isActive) {
-          btn.classList.add('bg-terracotta', 'text-white');
-          btn.classList.remove('text-muted', 'hover:text-ink');
-        } else {
-          btn.classList.remove('bg-terracotta', 'text-white');
-          btn.classList.add('text-muted', 'hover:text-ink');
-        }
-      });
+    function renderCoverVisual(recipe) {
+      if (recipe.coverImage) {
+        return `<img src="${recipe.coverImage}" alt="${escapeHtml(recipe.name)}" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none" class="w-full h-full">${getDishIllustration(recipe.id)}</div>`;
+      }
+      return getDishIllustration(recipe.id);
+    }
 
-      document.querySelectorAll('.fav-count-badge').forEach(badge => {
-        badge.textContent = state.favorites.size;
-      });
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * 5. 主界面渲染（统计、分类胶囊、菜谱卡片网格）
+     */
+    function renderStats() {
+      document.getElementById('statTotal').textContent = state.recipes.length;
+      document.getElementById('statFav').textContent = state.favorites.size;
+      document.getElementById('headerFavCount').textContent = state.favorites.size;
+
+      const favToggle = document.getElementById('headerFavToggle');
+      if (state.category === '我的收藏') {
+        favToggle.classList.add('bg-terracotta-soft', 'border-terracotta/40', 'text-terracotta');
+        favToggle.classList.remove('bg-white', 'border-border-warm', 'text-ink');
+      } else {
+        favToggle.classList.remove('bg-terracotta-soft', 'border-terracotta/40', 'text-terracotta');
+        favToggle.classList.add('bg-white', 'border-border-warm', 'text-ink');
+      }
     }
 
     function renderCategoryBar() {
-      const container = document.getElementById('categoryBar');
-      container.innerHTML = CATEGORIES.map(cat => {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
         const active = state.category === cat;
         return `
-          <button
-            data-category="${cat}"
-            class="px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-all border ${
-              active
-                ? 'bg-ink text-white border-ink shadow-sm'
-                : 'bg-white text-muted border-border-warm hover:border-terracotta/50 hover:text-ink'
-            }"
-          >
+          <button data-cat="${cat}" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all border ${
+            active
+              ? 'bg-ink text-white border-ink shadow-sm'
+              : 'bg-white text-muted border-border-warm hover:border-terracotta/50 hover:text-ink'
+          }">
             ${cat}
           </button>
         `;
       }).join('');
     }
 
-    /**
-     * 6. 筛选并渲染菜谱列表网格
-     */
-    function getFilteredRecipes() {
+    function getFilteredAndSortedRecipes() {
       const q = state.searchQuery.trim().toLowerCase();
-      return RECIPES.filter(recipe => {
-        if (state.navMode === 'favorites' && !state.favorites.has(recipe.id)) {
-          return false;
-        }
-        if (state.category !== '全部' && recipe.category !== state.category) {
-          return false;
-        }
+      let list = state.recipes.filter(r => {
+        if (state.category === '我的收藏' && !state.favorites.has(r.id)) return false;
+        if (state.category !== '全部' && state.category !== '我的收藏' && r.category !== state.category) return false;
         if (q) {
-          const inName = recipe.name.toLowerCase().includes(q);
-          const inSummary = recipe.summary.toLowerCase().includes(q);
-          const inCat = recipe.category.toLowerCase().includes(q);
-          const inIngredients = [
-            ...recipe.ingredients.main,
-            ...recipe.ingredients.seasoning
-          ].some(item => item.name.toLowerCase().includes(q));
-          return inName || inSummary || inCat || inIngredients;
+          const inName = r.name.toLowerCase().includes(q);
+          const inSummary = (r.summary || '').toLowerCase().includes(q);
+          const inTags = (r.tags || []).some(t => t.toLowerCase().includes(q));
+          const inIng = (r.ingredients || []).some(i => i.name.toLowerCase().includes(q));
+          return inName || inSummary || inTags || inIng;
         }
         return true;
       });
+
+      if (state.sortBy === 'time') {
+        list = [...list].sort((a, b) => (a.timeMinutes || 0) - (b.timeMinutes || 0));
+      } else if (state.sortBy === 'difficulty') {
+        list = [...list].sort((a, b) => getDifficultyRank(a.difficulty) - getDifficultyRank(b.difficulty));
+      }
+      return list;
     }
 
     function renderRecipeGrid() {
+      renderStats();
       const grid = document.getElementById('recipeGrid');
-      const emptyState = document.getElementById('emptyState');
-      const summary = document.getElementById('resultSummary');
-      const filtered = getFilteredRecipes();
+      const empty = document.getElementById('emptyState');
+      const list = getFilteredAndSortedRecipes();
 
-      summary.textContent =
-        state.navMode === 'favorites'
-          ? `已收藏 ${filtered.length} 道菜谱`
-          : `共 ${filtered.length} 道精选家常菜`;
+      document.getElementById('resultSummary').textContent = `共 ${list.length} 道菜谱`;
 
-      if (filtered.length === 0) {
+      if (list.length === 0) {
         grid.innerHTML = '';
         grid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-
-        const emptyTitle = document.getElementById('emptyTitle');
-        const emptyDesc = document.getElementById('emptyDesc');
-        if (state.navMode === 'favorites' && state.favorites.size === 0) {
-          emptyTitle.textContent = '还没有收藏任何菜谱';
-          emptyDesc.textContent = '点击菜谱卡片上的爱心，把喜欢的家常菜存进你的私房菜单吧';
-        } else {
-          emptyTitle.textContent = '没有找到匹配的菜谱';
-          emptyDesc.textContent = '试试更换关键词，或切换回全部分类浏览';
-        }
+        empty.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
+      empty.classList.add('hidden');
       grid.classList.remove('hidden');
 
-      grid.innerHTML = filtered.map(recipe => {
+      grid.innerHTML = list.map(recipe => {
         const isFav = state.favorites.has(recipe.id);
+        const topTags = (recipe.tags && recipe.tags.length > 0)
+          ? recipe.tags.slice(0, 3)
+          : (recipe.ingredients || []).slice(0, 3).map(i => i.name);
+
         return `
-          <article
-            data-recipe-id="${recipe.id}"
-            class="recipe-card group bg-white rounded-2xl border border-border-warm overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
-          >
-            <!-- 封面插画区 -->
-            <div class="relative aspect-[5/3] overflow-hidden bg-cream">
+          <article data-recipe-id="${recipe.id}" class="recipe-card group bg-white rounded-3xl border border-border-warm overflow-hidden shadow-editorial hover:shadow-editorial-hover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+            <!-- 封面区 -->
+            <div class="relative aspect-[5/3] overflow-hidden bg-paper">
               <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
-                ${getDishIllustration(recipe.id)}
+                ${renderCoverVisual(recipe)}
               </div>
-              <!-- 分类标签 -->
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-medium text-ink shadow-sm">
-                ${recipe.category}
-              </span>
-              <!-- 收藏按钮 -->
-              <button
-                data-fav-id="${recipe.id}"
-                class="fav-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition-transform ${
-                  isFav ? 'text-terracotta' : 'text-muted hover:text-terracotta'
-                }"
-                aria-label="${isFav ? '取消收藏' : '收藏菜谱'}"
-              >
-                <svg class="w-4.5 h-4.5 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                </svg>
-              </button>
+
+              <!-- 左下角毛玻璃时间与难度徽章 -->
+              <div class="absolute bottom-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-ink/65 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ${recipe.timeMinutes} 分钟
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-ink text-[11px] font-medium">
+                  ${escapeHtml(recipe.difficulty)}
+                </span>
+              </div>
+
+              <!-- 右上角快捷编辑 & 收藏按钮 -->
+              <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                <button data-edit-id="${recipe.id}" class="card-edit-btn w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-muted hover:text-ink shadow-sm hover:scale-105 transition-all" title="编辑菜谱">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                  </svg>
+                </button>
+                <button data-fav-id="${recipe.id}" class="card-fav-btn w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm hover:scale-105 transition-all ${isFav ? 'text-terracotta' : 'text-muted hover:text-terracotta'}" title="${isFav ? '取消收藏' : '收藏'}">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <!-- 文本信息区 -->
             <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h2 class="font-serif text-lg font-bold text-ink group-hover:text-terracotta transition-colors">
-                  ${recipe.name}
-                </h2>
-                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${getDifficultyBadgeClass(recipe.difficulty)}">
-                  ${recipe.difficulty}
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-serif text-lg font-bold text-ink group-hover:text-terracotta transition-colors truncate">
+                  ${escapeHtml(recipe.name)}
+                </h3>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-paper text-muted border border-border-warm shrink-0">
+                  ${escapeHtml(recipe.category)}
                 </span>
               </div>
-              <p class="text-sm text-muted leading-relaxed line-clamp-2 mb-4 flex-1">
-                ${recipe.summary}
+              <p class="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2 mb-4 flex-1">
+                ${escapeHtml(recipe.summary || '一道简单美味的家常料理。')}
               </p>
-              <div class="pt-3 border-t border-border-warm/70 flex items-center justify-between text-xs text-muted">
-                <span class="inline-flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                  </svg>
-                  约 ${recipe.timeMinutes} 分钟
-                </span>
-                <span class="text-terracotta font-medium group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-0.5">
-                  开始做菜
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="m9 18 6-6-6-6"/>
-                  </svg>
-                </span>
+              <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-border-warm/70">
+                ${topTags.map(tag => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-paper text-muted">${escapeHtml(tag)}</span>`).join('')}
               </div>
             </div>
           </article>
@@ -1055,245 +1207,193 @@
     }
 
     /**
-     * 7. 渲染菜谱详情教程页
+     * 6. 菜谱详情模态抽屉渲染
      */
-    function openRecipeDetail(recipeId) {
-      const recipe = RECIPES.find(r => r.id === recipeId);
+    function openDetailModal(recipeId) {
+      const recipe = state.recipes.find(r => r.id === recipeId);
+      if (!recipe) return;
+      state.activeDetailId = recipeId;
+      state.detailServings = recipe.baseServings || 2;
+      if (!state.checkedIngredients[recipeId]) state.checkedIngredients[recipeId] = new Set();
+      if (!state.completedSteps[recipeId]) state.completedSteps[recipeId] = new Set();
+
+      renderDetailModal();
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('detailScrollBody').scrollTop = 0;
+    }
+
+    function closeDetailModal() {
+      state.activeDetailId = null;
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderDetailModal() {
+      const recipe = state.recipes.find(r => r.id === state.activeDetailId);
       if (!recipe) return;
 
-      state.activeRecipeId = recipeId;
-      state.servings = recipe.baseServings; // 打开时重置为基准 2人份
-      if (!state.checkedIngredients[recipeId]) {
-        state.checkedIngredients[recipeId] = new Set();
-      }
-      if (!state.completedSteps[recipeId]) {
-        state.completedSteps[recipeId] = new Set();
-      }
-
-      document.getElementById('listView').classList.add('hidden');
-      document.getElementById('detailView').classList.remove('hidden');
-      renderNavState();
-      renderDetailContent();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function closeRecipeDetail() {
-      state.activeRecipeId = null;
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('listView').classList.remove('hidden');
-      renderNavState();
-      renderRecipeGrid();
-    }
-
-    function renderDetailFavBtn(recipe) {
-      const btn = document.getElementById('detailFavBtn');
       const isFav = state.favorites.has(recipe.id);
-      btn.className = `inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-colors shadow-sm ${
-        isFav
-          ? 'bg-terracotta-soft border-terracotta/30 text-terracotta'
-          : 'bg-white border-border-warm text-ink hover:border-terracotta hover:text-terracotta'
-      }`;
-      btn.innerHTML = `
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-        </svg>
-        <span>${isFav ? '已收藏' : '收藏菜谱'}</span>
-      `;
-    }
-
-    function renderDetailContent() {
-      const recipe = RECIPES.find(r => r.id === state.activeRecipeId);
-      if (!recipe) return;
-
-      renderDetailFavBtn(recipe);
-
       const checkedSet = state.checkedIngredients[recipe.id];
       const completedSet = state.completedSteps[recipe.id];
+      const totalIng = recipe.ingredients.length;
+      const checkedCount = checkedSet.size;
+      const ingPct = totalIng > 0 ? Math.round((checkedCount / totalIng) * 100) : 0;
 
-      const renderIngredientList = (items, groupKey) => {
-        return items.map((item, idx) => {
-          const key = `${groupKey}-${idx}`;
-          const isChecked = checkedSet.has(key);
-          const scaled = formatScaledAmount(item.amount, recipe.baseServings, state.servings);
-          return `
-            <li
-              data-ingredient-key="${key}"
-              class="ingredient-item flex items-center justify-between py-2.5 px-3 rounded-xl cursor-pointer transition-colors ${
-                isChecked ? 'bg-cream/80 text-muted' : 'hover:bg-cream'
-              }"
-            >
-              <div class="flex items-center gap-3">
-                <span class="w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${
-                  isChecked
-                    ? 'bg-terracotta border-terracotta text-white'
-                    : 'border-border-warm bg-white'
-                }">
-                  ${isChecked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                </span>
-                <span class="text-sm ${isChecked ? 'line-through' : 'text-ink font-medium'}">${item.name}</span>
-              </div>
-              <span class="text-sm font-medium ${isChecked ? 'line-through text-muted' : 'text-terracotta'}">
-                ${scaled} ${item.unit}
-              </span>
-            </li>
-          `;
-        }).join('');
-      };
+      const totalSteps = recipe.steps.length;
+      const doneSteps = completedSet.size;
+      const stepPct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
 
-      const container = document.getElementById('detailContent');
-      container.innerHTML = `
-        <!-- 头部概览卡片 -->
-        <div class="bg-white rounded-3xl border border-border-warm overflow-hidden shadow-card">
-          <div class="grid grid-cols-1 md:grid-cols-12">
-            <div class="md:col-span-5 aspect-[5/3] md:aspect-auto bg-cream">
-              ${getDishIllustration(recipe.id)}
+      const body = document.getElementById('detailScrollBody');
+      body.innerHTML = `
+        <!-- 顶部沉浸式封面 -->
+        <div class="relative h-56 sm:h-72 bg-paper overflow-hidden">
+          <div class="w-full h-full">
+            ${renderCoverVisual(recipe)}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent"></div>
+
+          <!-- 右上角操作栏 -->
+          <div class="absolute top-4 right-4 flex items-center gap-2">
+            <button id="detailEditBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md text-xs font-semibold text-ink hover:text-terracotta shadow-sm transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              编辑此菜谱
+            </button>
+            <button id="detailFavBtn" class="w-9 h-9 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center shadow-sm transition-colors ${isFav ? 'text-terracotta' : 'text-muted hover:text-terracotta'}" title="${isFav ? '取消收藏' : '收藏'}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </button>
+            <button id="detailCloseBtn" class="w-9 h-9 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-ink hover:bg-white shadow-sm transition-colors" aria-label="关闭">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- 左下角菜名与元数据 -->
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[11px] font-medium">${escapeHtml(recipe.category)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-medium">约 ${recipe.timeMinutes} 分钟</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-medium">${escapeHtml(recipe.difficulty)}</span>
             </div>
-            <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink border border-border-warm">${recipe.category}</span>
-                <span class="px-3 py-1 rounded-full text-xs font-medium ${getDifficultyBadgeClass(recipe.difficulty)}">难度：${recipe.difficulty}</span>
-              </div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-3">${recipe.name}</h2>
-              <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">${recipe.summary}</p>
-
-              <!-- 基本信息栏 -->
-              <div class="grid grid-cols-3 gap-3 pt-5 border-t border-border-warm">
-                <div class="bg-cream rounded-2xl p-3 text-center">
-                  <p class="text-[11px] text-muted mb-0.5">烹饪时间</p>
-                  <p class="text-sm sm:text-base font-bold text-ink">${recipe.timeMinutes} 分钟</p>
-                </div>
-                <div class="bg-cream rounded-2xl p-3 text-center">
-                  <p class="text-[11px] text-muted mb-0.5">制作难度</p>
-                  <p class="text-sm sm:text-base font-bold text-ink">${recipe.difficulty}</p>
-                </div>
-                <div class="bg-cream rounded-2xl p-3 text-center">
-                  <p class="text-[11px] text-muted mb-0.5">当前份量</p>
-                  <p class="text-sm sm:text-base font-bold text-terracotta">${state.servings} 人份</p>
-                </div>
-              </div>
-            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">${escapeHtml(recipe.name)}</h2>
           </div>
         </div>
 
-        <!-- 主体双栏：左侧食材清单 + 右侧分步教程 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 左侧：食材准备清单 -->
-          <div class="lg:col-span-4 bg-white rounded-3xl border border-border-warm p-6 shadow-card lg:sticky lg:top-24">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <h3 class="font-serif text-lg font-bold text-ink">食材准备</h3>
-              <!-- 份量调节器 -->
-              <div class="inline-flex items-center bg-cream border border-border-warm rounded-full p-0.5 text-xs font-medium">
-                ${[1, 2, 4].map(num => `
-                  <button
-                    data-servings="${num}"
-                    class="servings-btn px-2.5 py-1 rounded-full transition-colors ${
-                      state.servings === num
-                        ? 'bg-terracotta text-white shadow-sm'
-                        : 'text-muted hover:text-ink'
-                    }"
-                  >
-                    ${num}人份
-                  </button>
-                `).join('')}
-              </div>
-            </div>
+        <!-- 主体双栏内容 -->
+        <div class="p-5 sm:p-8 space-y-6">
+          ${recipe.summary ? `<p class="text-sm sm:text-base text-muted leading-relaxed bg-white rounded-2xl border border-border-warm p-4">${escapeHtml(recipe.summary)}</p>` : ''}
 
-            <p class="text-xs text-muted mb-4">点击食材可勾选划掉，切换份量将自动换算用量</p>
-
-            <div class="space-y-5">
-              <div>
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2 px-1">主料</h4>
-                <ul class="divide-y divide-border-warm/50">
-                  ${renderIngredientList(recipe.ingredients.main, 'main')}
-                </ul>
-              </div>
-              <div>
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2 px-1">调料</h4>
-                <ul class="divide-y divide-border-warm/50">
-                  ${renderIngredientList(recipe.ingredients.seasoning, 'seasoning')}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- 右侧：分步骤做菜教程 + 大厨小贴士 -->
-          <div class="lg:col-span-8 space-y-6">
-            <div class="bg-white rounded-3xl border border-border-warm p-6 sm:p-8 shadow-card">
-              <div class="flex items-center justify-between mb-6">
-                <div>
-                  <h3 class="font-serif text-xl font-bold text-ink">做菜步骤</h3>
-                  <p class="text-xs text-muted mt-1">点击步骤卡片可标记已完成，随时掌握做菜进度</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- 左侧：食材备料清单 -->
+            <div class="lg:col-span-4 bg-white rounded-3xl border border-border-warm p-5 shadow-editorial">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-serif text-lg font-bold text-ink">食材清单</h3>
+                <!-- 份量调节器 -->
+                <div class="inline-flex items-center bg-paper border border-border-warm rounded-full p-0.5">
+                  <button data-servings-delta="-1" class="servings-delta-btn w-7 h-7 rounded-full flex items-center justify-center text-ink hover:bg-white transition-colors font-bold">-</button>
+                  <span class="px-2.5 text-xs font-bold text-terracotta">${state.detailServings} 人份</span>
+                  <button data-servings-delta="1" class="servings-delta-btn w-7 h-7 rounded-full flex items-center justify-center text-ink hover:bg-white transition-colors font-bold">+</button>
                 </div>
-                <span class="text-xs font-medium px-3 py-1 rounded-full bg-cream text-muted border border-border-warm">
-                  已完成 ${completedSet.size} / ${recipe.steps.length}
-                </span>
               </div>
 
-              <ol class="space-y-4">
-                ${recipe.steps.map((step, idx) => {
-                  const isDone = completedSet.has(idx);
-                  return `
-                    <li
-                      data-step-index="${idx}"
-                      class="step-card group rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer ${
-                        isDone
-                          ? 'bg-cream/70 border-border-warm/80'
-                          : 'bg-white border-border-warm hover:border-terracotta/40'
-                      }"
-                    >
-                      <div class="flex items-start gap-4">
-                        <!-- 大号步骤序号 -->
-                        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-serif text-base font-bold shrink-0 transition-colors ${
-                          isDone
-                            ? 'bg-sage text-white'
-                            : 'bg-terracotta-soft text-terracotta group-hover:bg-terracotta group-hover:text-white'
-                        }">
-                          ${isDone ? '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : idx + 1}
-                        </div>
+              <!-- 备料进度条 -->
+              <div class="mb-4">
+                <div class="flex items-center justify-between text-[11px] text-muted mb-1">
+                  <span>备料进度</span>
+                  <span class="font-semibold text-sage">已备齐 ${checkedCount}/${totalIng} 项</span>
+                </div>
+                <div class="w-full h-1.5 bg-paper rounded-full overflow-hidden">
+                  <div class="h-full bg-sage rounded-full transition-all duration-300" style="width: ${ingPct}%"></div>
+                </div>
+              </div>
 
-                        <div class="flex-1 min-w-0">
-                          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <h4 class="text-base font-bold ${isDone ? 'line-through text-muted' : 'text-ink'}">
-                              ${step.title}
-                            </h4>
-                            ${step.timerMinutes ? `
-                              <button
-                                data-timer-minutes="${step.timerMinutes}"
-                                data-timer-label="${recipe.name} · ${step.title}"
-                                class="start-timer-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta-soft text-terracotta hover:bg-terracotta hover:text-white text-xs font-semibold transition-colors"
-                              >
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                  <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
-                                </svg>
-                                计时 ${step.timerMinutes} 分钟
-                              </button>
-                            ` : ''}
-                          </div>
-                          <p class="text-sm leading-relaxed ${isDone ? 'text-muted/80' : 'text-muted'}">
-                            ${step.desc}
-                          </p>
-                        </div>
+              <ul class="divide-y divide-border-warm/60">
+                ${recipe.ingredients.map((item, idx) => {
+                  const checked = checkedSet.has(idx);
+                  const scaled = formatScaledAmount(item.amount, recipe.baseServings, state.detailServings);
+                  return `
+                    <li data-ing-idx="${idx}" class="detail-ing-item flex items-center justify-between py-2.5 px-2 rounded-xl cursor-pointer transition-colors ${checked ? 'bg-paper/70 text-muted' : 'hover:bg-paper'}">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-4.5 h-4.5 w-[18px] h-[18px] rounded-md border flex items-center justify-center shrink-0 transition-colors ${checked ? 'bg-sage border-sage text-white' : 'border-border-warm bg-white'}">
+                          ${checked ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                        </span>
+                        <span class="text-sm truncate ${checked ? 'line-through' : 'text-ink font-medium'}">${escapeHtml(item.name)}</span>
                       </div>
+                      <span class="text-xs sm:text-sm font-semibold shrink-0 ml-2 ${checked ? 'line-through text-muted' : 'text-terracotta'}">
+                        ${scaled ? `${scaled} ` : ''}${escapeHtml(item.unit)}
+                      </span>
                     </li>
                   `;
                 }).join('')}
-              </ol>
+              </ul>
             </div>
 
-            <!-- 大厨小贴士区块 -->
-            <div class="bg-amberwarm-soft/80 rounded-3xl border border-amberwarm/25 p-6 sm:p-7">
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-2xl bg-amberwarm/15 text-amberwarm flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
-                    <path d="M9 18h6"/><path d="M10 22h4"/>
-                  </svg>
+            <!-- 右侧：分步烹饪教程 -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="bg-white rounded-3xl border border-border-warm p-5 sm:p-6 shadow-editorial">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="font-serif text-lg font-bold text-ink">烹饪步骤</h3>
+                  <span class="text-xs font-semibold text-terracotta">已完成 ${doneSteps}/${totalSteps} 步</span>
                 </div>
-                <div>
-                  <h3 class="font-serif text-base font-bold text-ink mb-1.5">大厨小贴士</h3>
-                  <p class="text-sm text-ink/80 leading-relaxed">${recipe.tips}</p>
+                <div class="w-full h-1.5 bg-paper rounded-full overflow-hidden mb-5">
+                  <div class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: ${stepPct}%"></div>
                 </div>
+
+                <ol class="space-y-4">
+                  ${recipe.steps.map((step, idx) => {
+                    const done = completedSet.has(idx);
+                    return `
+                      <li data-step-idx="${idx}" class="detail-step-card rounded-2xl border p-4 transition-all cursor-pointer ${done ? 'bg-paper/70 border-border-warm/80' : 'bg-white border-border-warm hover:border-terracotta/40'}">
+                        <div class="flex items-start gap-3.5">
+                          <div class="w-8 h-8 rounded-xl flex items-center justify-center font-serif text-sm font-bold shrink-0 transition-colors ${done ? 'bg-sage text-white' : 'bg-terracotta-soft text-terracotta'}">
+                            ${done ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : idx + 1}
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                              <h4 class="text-sm sm:text-base font-bold ${done ? 'line-through text-muted' : 'text-ink'}">
+                                ${escapeHtml(step.title || `第 ${idx + 1} 步`)}
+                              </h4>
+                              ${step.timerMinutes ? `
+                                <button data-timer-min="${step.timerMinutes}" data-timer-label="${escapeHtml(recipe.name)} · ${escapeHtml(step.title || `步骤${idx+1}`)}" class="step-timer-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-terracotta-soft text-terracotta hover:bg-terracotta hover:text-white text-[11px] font-semibold transition-colors">
+                                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+                                  开启 ${step.timerMinutes} 分钟计时
+                                </button>
+                              ` : ''}
+                            </div>
+                            <p class="text-xs sm:text-sm leading-relaxed ${done ? 'text-muted/80' : 'text-muted'}">
+                              ${escapeHtml(step.desc)}
+                            </p>
+                            ${step.image ? `
+                              <div class="mt-3">
+                                <img src="${step.image}" alt="步骤配图" class="step-preview-img h-36 sm:h-44 rounded-xl object-cover border border-border-warm cursor-zoom-in hover:opacity-95 transition-opacity" />
+                              </div>
+                            ` : ''}
+                          </div>
+                        </div>
+                      </li>
+                    `;
+                  }).join('')}
+                </ol>
               </div>
+
+              <!-- 大厨小贴士暖色便签卡 -->
+              ${recipe.tips ? `
+                <div class="bg-amberwarm-soft/90 rounded-3xl border border-amberwarm/25 p-5 sm:p-6">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-2xl bg-amberwarm/15 text-amberwarm flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                        <path d="M9 18h6"/><path d="M10 22h4"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 class="font-serif text-sm sm:text-base font-bold text-ink mb-1">大厨小贴士</h4>
+                      <p class="text-xs sm:text-sm text-ink/80 leading-relaxed">${escapeHtml(recipe.tips)}</p>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
             </div>
           </div>
         </div>
@@ -1301,24 +1401,241 @@
     }
 
     /**
-     * 8. 烹饪倒计时器逻辑
+     * 7. 菜谱新建与编辑器逻辑
      */
-    function startCookingTimer(minutes, label) {
+    function openEditorModal(recipeId = null) {
+      const isEdit = Boolean(recipeId);
+      state.editingId = recipeId;
+      document.getElementById('editorModalTitle').textContent = isEdit ? '编辑菜谱' : '新建私房菜谱';
+      document.getElementById('deleteRecipeBtn').classList.toggle('hidden', !isEdit);
+
+      if (isEdit) {
+        const r = state.recipes.find(item => item.id === recipeId);
+        if (!r) return;
+        document.getElementById('fName').value = r.name || '';
+        document.getElementById('fCategory').value = r.category || '快手小炒';
+        document.getElementById('fDifficulty').value = r.difficulty || '新手友好';
+        document.getElementById('fTime').value = r.timeMinutes || 15;
+        document.getElementById('fServings').value = r.baseServings || 2;
+        document.getElementById('fSummary').value = r.summary || '';
+        document.getElementById('fTags').value = (r.tags || []).join(', ');
+        document.getElementById('fTips').value = r.tips || '';
+        state.draftCoverImage = r.coverImage || '';
+        state.draftIngredients = JSON.parse(JSON.stringify(r.ingredients || []));
+        state.draftSteps = JSON.parse(JSON.stringify(r.steps || []));
+      } else {
+        document.getElementById('recipeForm').reset();
+        document.getElementById('fTime').value = 15;
+        document.getElementById('fServings').value = 2;
+        state.draftCoverImage = '';
+        state.draftIngredients = [
+          { name: '', amount: '', unit: '克' },
+          { name: '', amount: '', unit: '勺' }
+        ];
+        state.draftSteps = [
+          { title: '', desc: '', timerMinutes: '', image: '' }
+        ];
+      }
+
+      document.getElementById('coverUrlInput').value = state.draftCoverImage.startsWith('http') ? state.draftCoverImage : '';
+      renderEditorCoverPreview();
+      renderEditorIngredients();
+      renderEditorSteps();
+
+      document.getElementById('editorModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditorModal() {
+      document.getElementById('editorModal').classList.add('hidden');
+      if (!state.activeDetailId) document.body.style.overflow = '';
+    }
+
+    function renderEditorCoverPreview() {
+      const box = document.getElementById('coverPreviewBox');
+      if (state.draftCoverImage) {
+        box.innerHTML = `<img src="${state.draftCoverImage}" alt="封面预览" class="w-full h-full object-cover" />`;
+      } else {
+        box.innerHTML = getDishIllustration(state.editingId || 'default');
+      }
+    }
+
+    function renderEditorIngredients() {
+      const container = document.getElementById('ingredientRows');
+      container.innerHTML = state.draftIngredients.map((item, idx) => `
+        <div class="flex items-center gap-2 bg-paper/50 p-2 rounded-xl border border-border-warm">
+          <input data-ing-field="name" data-idx="${idx}" type="text" value="${escapeHtml(item.name)}" placeholder="食材名（如：五花肉）" class="flex-1 min-w-0 rounded-lg border border-border-warm bg-white px-2.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-terracotta" />
+          <input data-ing-field="amount" data-idx="${idx}" type="number" step="any" value="${item.amount ?? ''}" placeholder="用量" class="w-16 sm:w-20 rounded-lg border border-border-warm bg-white px-2 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-terracotta" />
+          <input data-ing-field="unit" data-idx="${idx}" type="text" value="${escapeHtml(item.unit)}" placeholder="单位/适量" class="w-16 sm:w-20 rounded-lg border border-border-warm bg-white px-2 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-terracotta" />
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button type="button" data-ing-move="-1" data-idx="${idx}" class="p-1 text-muted hover:text-ink" title="上移">↑</button>
+            <button type="button" data-ing-move="1" data-idx="${idx}" class="p-1 text-muted hover:text-ink" title="下移">↓</button>
+            <button type="button" data-ing-del="${idx}" class="p-1 text-muted hover:text-red-500" title="删除">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderEditorSteps() {
+      const container = document.getElementById('stepRows');
+      container.innerHTML = state.draftSteps.map((step, idx) => `
+        <div class="bg-paper/50 p-3.5 rounded-2xl border border-border-warm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-terracotta">步骤 ${idx + 1}</span>
+            <div class="flex items-center gap-1 text-xs">
+              <button type="button" data-step-move="-1" data-idx="${idx}" class="px-1.5 py-0.5 rounded bg-white border border-border-warm text-muted hover:text-ink">上移</button>
+              <button type="button" data-step-move="1" data-idx="${idx}" class="px-1.5 py-0.5 rounded bg-white border border-border-warm text-muted hover:text-ink">下移</button>
+              <button type="button" data-step-del="${idx}" class="px-1.5 py-0.5 rounded bg-white border border-border-warm text-muted hover:text-red-500">删除</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input data-step-field="title" data-idx="${idx}" type="text" value="${escapeHtml(step.title)}" placeholder="步骤小标题（选填）" class="sm:col-span-2 rounded-xl border border-border-warm bg-white px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-terracotta" />
+            <div class="flex items-center gap-1.5">
+              <input data-step-field="timerMinutes" data-idx="${idx}" type="number" min="1" max="300" value="${step.timerMinutes || ''}" placeholder="计时(分)" class="w-full rounded-xl border border-border-warm bg-white px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <textarea data-step-field="desc" data-idx="${idx}" rows="2" placeholder="详细描述这一步的操作要点..." class="w-full rounded-xl border border-border-warm bg-white px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-terracotta resize-none">${escapeHtml(step.desc)}</textarea>
+
+          <!-- 步骤图上传 -->
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-border-warm text-xs font-medium text-ink hover:border-terracotta cursor-pointer transition-colors">
+              <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span>${step.image ? '更换步骤图' : '上传步骤图'}</span>
+              <input type="file" accept="image/*" data-step-file="${idx}" class="hidden" />
+            </label>
+            ${step.image ? `
+              <div class="relative inline-block">
+                <img src="${step.image}" class="h-12 w-16 rounded-lg object-cover border border-border-warm" />
+                <button type="button" data-step-img-del="${idx}" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-ink text-white text-[10px] flex items-center justify-center hover:bg-red-600">✕</button>
+              </div>
+            ` : '<span class="text-[11px] text-muted">可选，支持本地实拍图</span>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveRecipe(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      if (!name) {
+        showToast('请填写菜谱名称');
+        return;
+      }
+
+      const cleanedIngredients = state.draftIngredients
+        .filter(i => i.name.trim())
+        .map(i => ({
+          name: i.name.trim(),
+          amount: i.amount === '' || i.amount === null ? null : Number(i.amount),
+          unit: (i.unit || '').trim() || '适量'
+        }));
+
+      const cleanedSteps = state.draftSteps
+        .filter(s => s.desc.trim() || s.title.trim())
+        .map((s, i) => ({
+          title: s.title.trim() || `第 ${i + 1} 步`,
+          desc: s.desc.trim(),
+          timerMinutes: s.timerMinutes ? Number(s.timerMinutes) : null,
+          image: s.image || ''
+        }));
+
+      if (cleanedIngredients.length === 0) {
+        showToast('请至少添加一项食材');
+        return;
+      }
+      if (cleanedSteps.length === 0) {
+        showToast('请至少添加一个烹饪步骤');
+        return;
+      }
+
+      const tagsRaw = document.getElementById('fTags').value.trim();
+      const tags = tagsRaw ? tagsRaw.split(/[,，\s]+/).filter(Boolean).slice(0, 5) : [];
+
+      const recipeObj = {
+        id: state.editingId || `custom-${Date.now()}`,
+        name,
+        category: document.getElementById('fCategory').value,
+        difficulty: document.getElementById('fDifficulty').value,
+        timeMinutes: Math.max(1, Number(document.getElementById('fTime').value) || 15),
+        baseServings: Math.max(1, Number(document.getElementById('fServings').value) || 2),
+        summary: document.getElementById('fSummary').value.trim(),
+        tags,
+        coverImage: state.draftCoverImage,
+        ingredients: cleanedIngredients,
+        steps: cleanedSteps,
+        tips: document.getElementById('fTips').value.trim()
+      };
+
+      const prevRecipes = JSON.parse(JSON.stringify(state.recipes));
+      if (state.editingId) {
+        const idx = state.recipes.findIndex(r => r.id === state.editingId);
+        if (idx !== -1) state.recipes[idx] = recipeObj;
+      } else {
+        state.recipes.unshift(recipeObj);
+      }
+
+      if (!saveRecipes()) {
+        state.recipes = prevRecipes;
+        return;
+      }
+
+      closeEditorModal();
+      renderRecipeGrid();
+      if (state.activeDetailId === recipeObj.id) {
+        renderDetailModal();
+      }
+      showToast(state.editingId ? '菜谱已更新保存' : '新菜谱已创建');
+    }
+
+    /**
+     * 8. 悬浮厨房计时器逻辑
+     */
+    function updateTimerUI() {
+      const { expanded, running, totalSeconds, remainingSeconds, label } = state.timer;
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const s = String(remainingSeconds % 60).padStart(2, '0');
+      const timeStr = `${m}:${s}`;
+
+      document.getElementById('timerCollapsedBtn').classList.toggle('hidden', expanded);
+      document.getElementById('timerExpandedPanel').classList.toggle('hidden', !expanded);
+
+      document.getElementById('timerDisplay').textContent = timeStr;
+      document.getElementById('timerLabel').textContent = label;
+      document.getElementById('timerMiniText').textContent = running ? timeStr : '计时器';
+      document.getElementById('timerMiniDot').classList.toggle('hidden', !running);
+
+      const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
+      document.getElementById('timerProgress').style.width = `${pct}%`;
+
+      const toggleBtn = document.getElementById('timerToggleBtn');
+      const statusText = document.getElementById('timerStatusText');
+      if (remainingSeconds === 0) {
+        statusText.textContent = '计时完成';
+        toggleBtn.textContent = '重新开始';
+      } else if (running) {
+        statusText.textContent = '正在计时';
+        toggleBtn.textContent = '暂停';
+      } else {
+        statusText.textContent = '已就绪';
+        toggleBtn.textContent = '开始';
+      }
+    }
+
+    function startTimerFromStep(minutes, label) {
       clearInterval(state.timer.intervalId);
-      const totalSeconds = Math.max(1, Math.round(minutes * 60));
+      const secs = Math.max(1, Math.round(minutes * 60));
       state.timer = {
-        active: true,
+        expanded: true,
         running: true,
-        totalSeconds,
-        remainingSeconds: totalSeconds,
+        totalSeconds: secs,
+        remainingSeconds: secs,
         label,
-        intervalId: null
+        intervalId: setInterval(tickTimer, 1000)
       };
       updateTimerUI();
-      document.getElementById('timerWidget').classList.remove('hidden');
-      showToast(`已开启 ${minutes} 分钟烹饪计时`);
-
-      state.timer.intervalId = setInterval(tickTimer, 1000);
+      showToast(`已开启 ${minutes} 分钟计时`);
     }
 
     function tickTimer() {
@@ -1336,220 +1653,371 @@
       }
     }
 
-    function updateTimerUI() {
-      const { remainingSeconds, totalSeconds, running, label } = state.timer;
-      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
-      const secs = String(remainingSeconds % 60).padStart(2, '0');
-
-      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
-      document.getElementById('timerLabel').textContent = label;
-
-      const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
-      document.getElementById('timerProgress').style.width = `${pct}%`;
-
-      const statusText = document.getElementById('timerStatusText');
-      const pulseDot = document.getElementById('timerPulseDot');
-      const toggleBtn = document.getElementById('timerToggleBtn');
-
-      if (remainingSeconds === 0) {
-        statusText.textContent = '计时已完成';
-        pulseDot.classList.remove('animate-pulse', 'bg-terracotta');
-        pulseDot.classList.add('bg-sage');
-        toggleBtn.textContent = '已完成';
-      } else if (running) {
-        statusText.textContent = '烹饪计时中';
-        pulseDot.classList.add('animate-pulse', 'bg-terracotta');
-        pulseDot.classList.remove('bg-sage');
-        toggleBtn.textContent = '暂停';
-      } else {
-        statusText.textContent = '计时已暂停';
-        pulseDot.classList.remove('animate-pulse');
-        toggleBtn.textContent = '继续';
-      }
-    }
-
     /**
-     * 9. 收藏切换
+     * 9. 收藏与数据管理
      */
-    function toggleFavorite(recipeId) {
-      if (state.favorites.has(recipeId)) {
-        state.favorites.delete(recipeId);
+    function toggleFavorite(id) {
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
         showToast('已取消收藏');
       } else {
-        state.favorites.add(recipeId);
-        showToast('已加入「我的收藏」');
+        state.favorites.add(id);
+        showToast('已加入收藏');
       }
       saveFavorites();
-      renderNavState();
-      if (state.activeRecipeId === recipeId) {
-        const recipe = RECIPES.find(r => r.id === recipeId);
-        if (recipe) renderDetailFavBtn(recipe);
-      } else {
-        renderRecipeGrid();
-      }
+      renderRecipeGrid();
+      if (state.activeDetailId === id) renderDetailModal();
+    }
+
+    function exportRecipesJson() {
+      const blob = new Blob([JSON.stringify(state.recipes, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `日常食味菜谱备份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出 JSON 备份文件');
     }
 
     /**
-     * 10. 事件绑定与初始化
+     * 10. 全局事件绑定
      */
     function bindEvents() {
-      // 点击品牌返回首页列表
+      // 品牌点击重置筛选
       document.getElementById('brandBtn').addEventListener('click', () => {
-        state.navMode = 'all';
         state.category = '全部';
-        closeRecipeDetail();
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
         renderCategoryBar();
+        renderRecipeGrid();
       });
 
-      // 全部菜谱 / 我的收藏 切换
-      document.querySelectorAll('.nav-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.navMode = btn.dataset.navMode;
-          if (state.activeRecipeId) {
-            closeRecipeDetail();
-          } else {
-            renderNavState();
-            renderRecipeGrid();
-          }
+      // 搜索框
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.searchQuery);
+        renderRecipeGrid();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderRecipeGrid();
+      });
+
+      // 顶部收藏快捷切换
+      document.getElementById('headerFavToggle').addEventListener('click', () => {
+        state.category = state.category === '我的收藏' ? '全部' : '我的收藏';
+        renderCategoryBar();
+        renderRecipeGrid();
+      });
+
+      // 新建菜谱
+      document.getElementById('createRecipeBtn').addEventListener('click', () => openEditorModal(null));
+      document.getElementById('emptyCreateBtn').addEventListener('click', () => openEditorModal(null));
+
+      // 数据管理菜单
+      const menuBtn = document.getElementById('dataMenuBtn');
+      const menuDrop = document.getElementById('dataMenuDropdown');
+      menuBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        menuDrop.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => menuDrop.classList.add('hidden'));
+
+      document.getElementById('exportJsonBtn').addEventListener('click', exportRecipesJson);
+      document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
+        showConfirm('恢复默认示例', '这将重置所有菜谱为初始的 6 道家常菜，自定义菜谱与上传的图片将被清除。确定继续吗？', () => {
+          state.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+          saveRecipes();
+          renderRecipeGrid();
+          showToast('已恢复默认示例菜谱');
         });
       });
 
-      // 实时搜索框
-      const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-      searchInput.addEventListener('input', e => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-        if (state.activeRecipeId) {
-          closeRecipeDetail();
-        } else {
-          renderRecipeGrid();
-        }
-      });
-
-      clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.searchQuery = '';
-        clearSearchBtn.classList.add('hidden');
-        renderRecipeGrid();
-        searchInput.focus();
-      });
-
-      // 分类筛选栏点击
+      // 分类筛选 & 排序
       document.getElementById('categoryBar').addEventListener('click', e => {
-        const btn = e.target.closest('button[data-category]');
+        const btn = e.target.closest('button[data-cat]');
         if (!btn) return;
-        state.category = btn.dataset.category;
+        state.category = btn.dataset.cat;
         renderCategoryBar();
         renderRecipeGrid();
       });
-
-      // 空状态重置按钮
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderRecipeGrid();
+      });
       document.getElementById('resetFilterBtn').addEventListener('click', () => {
-        state.navMode = 'all';
         state.category = '全部';
         state.searchQuery = '';
         searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        renderNavState();
+        clearBtn.classList.add('hidden');
         renderCategoryBar();
         renderRecipeGrid();
       });
 
-      // 菜谱卡片点击 & 收藏按钮点击（事件委托）
+      // 菜谱卡片点击（打开详情 / 快捷编辑 / 收藏）
       document.getElementById('recipeGrid').addEventListener('click', e => {
-        const favBtn = e.target.closest('.fav-btn');
-        if (favBtn) {
+        const favBtn = e.target.closest('.card-fav-btn');
+        if (favBtn) { e.stopPropagation(); toggleFavorite(favBtn.dataset.favId); return; }
+        const editBtn = e.target.closest('.card-edit-btn');
+        if (editBtn) { e.stopPropagation(); openEditorModal(editBtn.dataset.editId); return; }
+        const card = e.target.closest('.recipe-card');
+        if (card) openDetailModal(card.dataset.recipeId);
+      });
+
+      // 详情模态框交互
+      document.getElementById('detailModal').addEventListener('click', e => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.getElementById('detailScrollBody').addEventListener('click', e => {
+        if (e.target.closest('#detailCloseBtn')) { closeDetailModal(); return; }
+        if (e.target.closest('#detailFavBtn')) { toggleFavorite(state.activeDetailId); return; }
+        if (e.target.closest('#detailEditBtn')) { openEditorModal(state.activeDetailId); return; }
+
+        // 步骤图灯箱
+        const img = e.target.closest('.step-preview-img');
+        if (img) {
           e.stopPropagation();
-          toggleFavorite(favBtn.dataset.favId);
+          document.getElementById('lightboxImg').src = img.src;
+          document.getElementById('lightboxModal').classList.remove('hidden');
           return;
         }
-        const card = e.target.closest('.recipe-card');
-        if (card) {
-          openRecipeDetail(card.dataset.recipeId);
-        }
-      });
 
-      // 详情页返回与收藏按钮
-      document.getElementById('backToListBtn').addEventListener('click', closeRecipeDetail);
-      document.getElementById('detailFavBtn').addEventListener('click', () => {
-        if (state.activeRecipeId) toggleFavorite(state.activeRecipeId);
-      });
-
-      // 详情页内部交互（份量切换、食材勾选、步骤完成、启动计时器）
-      document.getElementById('detailContent').addEventListener('click', e => {
-        // 1. 启动步骤计时器（需阻止冒泡以免同时触发步骤勾选）
-        const timerBtn = e.target.closest('.start-timer-btn');
+        // 开启步骤计时
+        const timerBtn = e.target.closest('.step-timer-btn');
         if (timerBtn) {
           e.stopPropagation();
-          const mins = Number(timerBtn.dataset.timerMinutes);
-          const label = timerBtn.dataset.timerLabel;
-          startCookingTimer(mins, label);
+          startTimerFromStep(Number(timerBtn.dataset.timerMin), timerBtn.dataset.timerLabel);
           return;
         }
 
-        // 2. 份量调节器
-        const servingsBtn = e.target.closest('.servings-btn');
-        if (servingsBtn) {
-          state.servings = Number(servingsBtn.dataset.servings);
-          renderDetailContent();
+        // 份量 +/-
+        const deltaBtn = e.target.closest('.servings-delta-btn');
+        if (deltaBtn) {
+          const next = Math.min(12, Math.max(1, state.detailServings + Number(deltaBtn.dataset.servingsDelta)));
+          state.detailServings = next;
+          renderDetailModal();
           return;
         }
 
-        // 3. 食材勾选
-        const ingItem = e.target.closest('.ingredient-item');
+        // 食材勾选
+        const ingItem = e.target.closest('.detail-ing-item');
         if (ingItem) {
-          const key = ingItem.dataset.ingredientKey;
-          const set = state.checkedIngredients[state.activeRecipeId];
-          if (set.has(key)) set.delete(key);
-          else set.add(key);
-          renderDetailContent();
+          const idx = Number(ingItem.dataset.ingIdx);
+          const set = state.checkedIngredients[state.activeDetailId];
+          if (set.has(idx)) set.delete(idx); else set.add(idx);
+          renderDetailModal();
           return;
         }
 
-        // 4. 步骤完成标记
-        const stepCard = e.target.closest('.step-card');
+        // 步骤勾选
+        const stepCard = e.target.closest('.detail-step-card');
         if (stepCard) {
-          const idx = Number(stepCard.dataset.stepIndex);
-          const set = state.completedSteps[state.activeRecipeId];
-          if (set.has(idx)) set.delete(idx);
-          else set.add(idx);
-          renderDetailContent();
+          const idx = Number(stepCard.dataset.stepIdx);
+          const set = state.completedSteps[state.activeDetailId];
+          if (set.has(idx)) set.delete(idx); else set.add(idx);
+          renderDetailModal();
         }
       });
 
-      // 悬浮计时器控制按钮
+      // 灯箱关闭
+      document.getElementById('lightboxModal').addEventListener('click', () => {
+        document.getElementById('lightboxModal').classList.add('hidden');
+      });
+
+      // 编辑器关闭与保存
+      document.getElementById('closeEditorBtn').addEventListener('click', closeEditorModal);
+      document.getElementById('cancelEditorBtn').addEventListener('click', closeEditorModal);
+      document.getElementById('recipeForm').addEventListener('submit', handleSaveRecipe);
+
+      // 删除菜谱
+      document.getElementById('deleteRecipeBtn').addEventListener('click', () => {
+        const r = state.recipes.find(item => item.id === state.editingId);
+        if (!r) return;
+        showConfirm('删除菜谱', `确定要永久删除「${r.name}」吗？此操作无法撤销。`, () => {
+          state.recipes = state.recipes.filter(item => item.id !== state.editingId);
+          state.favorites.delete(state.editingId);
+          saveRecipes();
+          saveFavorites();
+          closeEditorModal();
+          if (state.activeDetailId === state.editingId) closeDetailModal();
+          renderRecipeGrid();
+          showToast('已删除菜谱');
+        });
+      });
+
+      // 封面图上传 & 拖拽 & URL
+      const handleCoverFile = async (file) => {
+        try {
+          const compressed = await compressImageFile(file, 1000, 0.82);
+          state.draftCoverImage = compressed;
+          document.getElementById('coverUrlInput').value = '';
+          renderEditorCoverPreview();
+          showToast('封面图已压缩并加载');
+        } catch (err) {
+          showToast(err.message || '图片处理失败');
+        }
+      };
+
+      document.getElementById('coverFileInput').addEventListener('change', e => {
+        if (e.target.files[0]) handleCoverFile(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      const dropZone = document.getElementById('coverDropZone');
+      ['dragenter', 'dragover'].forEach(evt => {
+        dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.add('drop-active'); });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.remove('drop-active'); });
+      });
+      dropZone.addEventListener('drop', e => {
+        const file = e.dataTransfer.files[0];
+        if (file) handleCoverFile(file);
+      });
+
+      document.getElementById('removeCoverBtn').addEventListener('click', () => {
+        state.draftCoverImage = '';
+        document.getElementById('coverUrlInput').value = '';
+        renderEditorCoverPreview();
+      });
+
+      document.getElementById('applyCoverUrlBtn').addEventListener('click', () => {
+        const url = document.getElementById('coverUrlInput').value.trim();
+        if (!url) return;
+        state.draftCoverImage = url;
+        renderEditorCoverPreview();
+        showToast('已应用网络封面图');
+      });
+
+      // 动态食材列表事件
+      document.getElementById('addIngredientRowBtn').addEventListener('click', () => {
+        state.draftIngredients.push({ name: '', amount: '', unit: '' });
+        renderEditorIngredients();
+      });
+      document.getElementById('ingredientRows').addEventListener('input', e => {
+        const field = e.target.dataset.ingField;
+        if (!field) return;
+        const idx = Number(e.target.dataset.idx);
+        state.draftIngredients[idx][field] = e.target.value;
+      });
+      document.getElementById('ingredientRows').addEventListener('click', e => {
+        const del = e.target.closest('[data-ing-del]');
+        if (del) {
+          state.draftIngredients.splice(Number(del.dataset.ingDel), 1);
+          renderEditorIngredients();
+          return;
+        }
+        const move = e.target.closest('[data-ing-move]');
+        if (move) {
+          const idx = Number(move.dataset.idx);
+          const target = idx + Number(move.dataset.ingMove);
+          if (target >= 0 && target < state.draftIngredients.length) {
+            [state.draftIngredients[idx], state.draftIngredients[target]] = [state.draftIngredients[target], state.draftIngredients[idx]];
+            renderEditorIngredients();
+          }
+        }
+      });
+
+      // 动态步骤列表事件（含步骤图上传）
+      document.getElementById('addStepRowBtn').addEventListener('click', () => {
+        state.draftSteps.push({ title: '', desc: '', timerMinutes: '', image: '' });
+        renderEditorSteps();
+      });
+      document.getElementById('stepRows').addEventListener('input', e => {
+        const field = e.target.dataset.stepField;
+        if (!field) return;
+        const idx = Number(e.target.dataset.idx);
+        state.draftSteps[idx][field] = e.target.value;
+      });
+      document.getElementById('stepRows').addEventListener('change', async e => {
+        if (e.target.dataset.stepFile !== undefined && e.target.files[0]) {
+          const idx = Number(e.target.dataset.stepFile);
+          try {
+            const compressed = await compressImageFile(e.target.files[0], 900, 0.8);
+            state.draftSteps[idx].image = compressed;
+            renderEditorSteps();
+            showToast('步骤图已压缩并添加');
+          } catch (err) {
+            showToast(err.message || '图片处理失败');
+          }
+        }
+      });
+      document.getElementById('stepRows').addEventListener('click', e => {
+        const imgDel = e.target.closest('[data-step-img-del]');
+        if (imgDel) {
+          state.draftSteps[Number(imgDel.dataset.stepImgDel)].image = '';
+          renderEditorSteps();
+          return;
+        }
+        const del = e.target.closest('[data-step-del]');
+        if (del) {
+          state.draftSteps.splice(Number(del.dataset.stepDel), 1);
+          renderEditorSteps();
+          return;
+        }
+        const move = e.target.closest('[data-step-move]');
+        if (move) {
+          const idx = Number(move.dataset.idx);
+          const target = idx + Number(move.dataset.stepMove);
+          if (target >= 0 && target < state.draftSteps.length) {
+            [state.draftSteps[idx], state.draftSteps[target]] = [state.draftSteps[target], state.draftSteps[idx]];
+            renderEditorSteps();
+          }
+        }
+      });
+
+      // 悬浮计时器交互
+      document.getElementById('timerCollapsedBtn').addEventListener('click', () => {
+        state.timer.expanded = true;
+        updateTimerUI();
+      });
+      document.getElementById('timerCollapseBtn').addEventListener('click', () => {
+        state.timer.expanded = false;
+        updateTimerUI();
+      });
+      document.getElementById('timerApplyCustomBtn').addEventListener('click', () => {
+        const mins = Math.max(0, Number(document.getElementById('timerCustomMin').value) || 0);
+        const secs = Math.max(0, Math.min(59, Number(document.getElementById('timerCustomSec').value) || 0));
+        const total = mins * 60 + secs;
+        if (total <= 0) { showToast('请输入大于 0 的时间'); return; }
+        clearInterval(state.timer.intervalId);
+        state.timer.running = false;
+        state.timer.totalSeconds = total;
+        state.timer.remainingSeconds = total;
+        state.timer.label = '自定义计时';
+        updateTimerUI();
+      });
       document.getElementById('timerToggleBtn').addEventListener('click', () => {
-        if (state.timer.remainingSeconds === 0) return;
+        if (state.timer.remainingSeconds === 0) {
+          state.timer.remainingSeconds = state.timer.totalSeconds;
+        }
         state.timer.running = !state.timer.running;
+        clearInterval(state.timer.intervalId);
         if (state.timer.running) {
-          clearInterval(state.timer.intervalId);
           state.timer.intervalId = setInterval(tickTimer, 1000);
         }
         updateTimerUI();
       });
-
       document.getElementById('timerResetBtn').addEventListener('click', () => {
         clearInterval(state.timer.intervalId);
+        state.timer.running = false;
         state.timer.remainingSeconds = state.timer.totalSeconds;
-        state.timer.running = false;
         updateTimerUI();
-      });
-
-      document.getElementById('timerCloseBtn').addEventListener('click', () => {
-        clearInterval(state.timer.intervalId);
-        state.timer.active = false;
-        state.timer.running = false;
-        document.getElementById('timerWidget').classList.add('hidden');
       });
     }
 
-    // 页面初始化
+    // 启动应用
     window.addEventListener('DOMContentLoaded', () => {
       bindEvents();
-      renderNavState();
       renderCategoryBar();
       renderRecipeGrid();
+      updateTimerUI();
     });
   </script>
 </body>
